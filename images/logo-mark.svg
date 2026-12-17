@@ -1,0 +1,15 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ARay Studio logo mark">
+  <defs>
+    <linearGradient id="aray-mark" x1="437" y1="195.5" x2="567.26" y2="896.228" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEFFF9"/>
+    </linearGradient>
+    <linearGradient id="aray-mark-spark" x1="390" y1="678" x2="634" y2="922" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD8C4"/>
+      <stop offset="1" stop-color="#DA7A52"/>
+    </linearGradient>
+  </defs>
+  <path d="M539.038 760.211C541.023 766.245 545.755 770.978 551.788 772.962L634 800.001L551.788 827.038C545.755 829.022 541.023 833.755 539.038 839.789L512 922.001L484.962 839.789C482.978 833.755 478.246 829.022 472.212 827.038L390 800.001L472.212 772.962C478.246 770.978 482.978 766.245 484.962 760.211L512 678.001L539.038 760.211Z" fill="url(#aray-mark-spark)"/>
+  <path d="M494.082 192.353C502.037 178.549 521.964 178.549 529.918 192.353L862.209 769.01C870.15 782.791 860.2 800.001 844.291 800.001H711.255C696.466 800.001 682.801 792.105 675.419 779.294L520.959 511.244C516.982 504.342 507.018 504.342 503.041 511.244L348.58 779.294C341.198 792.105 327.535 800.001 312.745 800.001H179.709C163.8 800.001 153.85 782.791 161.791 769.01L494.082 192.353Z" fill="url(#aray-mark)"/>
+  <circle cx="755" cy="242" r="60" fill="#F2FFFB"/>
+</svg>
