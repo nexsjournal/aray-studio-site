@@ -1,0 +1,2834 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARay Studio — 把录屏，做成作品</title>
+  <meta name="description" content="ARay Studio 是 macOS 原生的录屏、人像美化与轻量剪辑工作台。实时抠像、自动运镜、双语字幕、AI 包装与 MCP 接入，从录制到成片都在一个窗口里。">
+  <meta name="theme-color" content="#0c0b09">
+  <link rel="canonical" href="https://araystudio.cc/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="images/editor.png?v=20261213b" as="image">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARay Studio — 把录屏，做成作品">
+  <meta property="og:description" content="macOS 原生的录屏、人像美化与轻量剪辑工作台，支持 AI 包装与 MCP 接入。">
+  <meta property="og:url" content="https://araystudio.cc/">
+  <meta property="og:image" content="https://araystudio.cc/images/editor.png?v=20261213b">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ARay Studio — 把录屏，做成作品">
+  <meta name="twitter:description" content="macOS 原生的录屏、人像美化与轻量剪辑工作台，支持 AI 包装与 MCP 接入。">
+  <style>
+    :root {
+      --bg: #0c0b09;
+      --bg-raised: #11100d;
+      --panel: #161410;
+      --panel-strong: #1c1914;
+      --text: #f5f0e8;
+      --text-soft: #cfc7bb;
+      --muted: #988f83;
+      --quiet: #6f675d;
+      --accent: #da7a52;
+      --accent-bright: #f1aa84;
+      --accent-deep: #a94e2f;
+      --line: rgba(245, 240, 232, 0.11);
+      --line-soft: rgba(245, 240, 232, 0.065);
+      --line-strong: rgba(245, 240, 232, 0.2);
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SFMono-Regular", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --max-width: 1240px;
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(1100px 720px at 81% -12%, rgba(218, 122, 82, 0.12), transparent 64%),
+        radial-gradient(900px 680px at 2% 24%, rgba(245, 240, 232, 0.035), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+    }
+    ::selection { background: rgba(218, 122, 82, 0.34); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; }
+    img, canvas { display: block; }
+    img { max-width: 100%; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 4px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 200;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      transform: translateY(-160%);
+      transition: transform 0.2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 60;
+      border-bottom: 1px solid transparent;
+      transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        backdrop-filter 0.3s ease;
+    }
+    .site-header.is-scrolled {
+      border-color: var(--line-soft);
+      background: rgba(12, 11, 9, 0.78);
+      backdrop-filter: blur(18px) saturate(1.2);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    }
+    .nav-shell {
+      width: min(var(--max-width), calc(100% - 48px));
+      height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex: 0 0 auto;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+    .brand-symbol {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 0 11px rgba(218, 122, 82, 0.28));
+    }
+    .brand-symbol img { width: 25px; height: 25px; }
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      margin-left: 20px;
+      margin-right: auto;
+    }
+    .desktop-nav a {
+      position: relative;
+      color: var(--muted);
+      font-size: 13px;
+      transition: color 0.2s ease;
+    }
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+    .desktop-nav a:hover { color: var(--text); }
+    .desktop-nav a:hover::after { transform: scaleX(1); }
+    main { display: block; }
+    .hero {
+      position: relative;
+      padding-top: 124px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 95px;
+      right: -280px;
+      width: 780px;
+      height: 780px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 240, 232, 0.04);
+      box-shadow:
+        0 0 0 110px rgba(245, 240, 232, 0.012),
+        0 0 0 230px rgba(245, 240, 232, 0.008);
+      pointer-events: none;
+    }
+    .hero-shell {
+      position: relative;
+      z-index: 1;
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+      gap: clamp(36px, 6vw, 90px);
+      align-items: center;
+      min-height: 540px;
+    }
+    .eyebrow,
+    .section-kicker,
+    .card-kicker,
+    .stage-hud,
+    .window-label,
+    .scene-label,
+    .step-index,
+    .ai-kicker,
+    .integration-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--text-soft);
+    }
+    .eyebrow .divider { color: var(--quiet); }
+    .signal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(218, 122, 82, 0.11), 0 0 18px rgba(218, 122, 82, 0.8);
+      animation: signal 2.6s ease-in-out infinite;
+    }
+    @keyframes signal {
+      0%, 100% { opacity: 0.65; transform: scale(0.92); }
+      48% { opacity: 1; transform: scale(1.08); }
+    }
+    .hero h1 {
+      margin: 25px 0 25px;
+      font-size: clamp(58px, 7vw, 102px);
+      font-weight: 720;
+      line-height: 0.96;
+      letter-spacing: -0.07em;
+      text-wrap: balance;
+    }
+    .hero h1 span { display: block; }
+    .hero h1 .accent-line {
+      color: var(--accent-bright);
+      position: relative;
+      width: fit-content;
+    }
+    .hero h1 .accent-line::after {
+      content: "";
+      position: absolute;
+      left: 0.05em;
+      right: -0.14em;
+      bottom: -0.12em;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent) 0%, rgba(218, 122, 82, 0) 100%);
+      transform: scaleX(0.72);
+      transform-origin: left;
+    }
+    .hero-lede {
+      max-width: 580px;
+      margin: 0;
+      color: var(--text-soft);
+      font-size: clamp(16px, 1.6vw, 19px);
+      line-height: 1.75;
+      letter-spacing: -0.015em;
+    }
+    .hero-lede strong { color: var(--text); font-weight: 600; }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      transition:
+        transform 0.24s ease,
+        background 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.24s ease;
+    }
+    .button svg { width: 17px; height: 17px; flex: 0 0 auto; }
+    .button-primary {
+      background: var(--accent);
+      color: #20100a;
+      box-shadow: 0 15px 44px rgba(169, 78, 47, 0.25);
+    }
+    .button-primary:hover {
+      transform: translateY(-2px);
+      background: #e88c64;
+      box-shadow: 0 20px 54px rgba(169, 78, 47, 0.34);
+    }
+    .button-ghost {
+      border-color: var(--line-strong);
+      background: rgba(245, 240, 232, 0.025);
+      color: var(--text-soft);
+    }
+    .button-ghost:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 240, 232, 0.35);
+      background: rgba(245, 240, 232, 0.06);
+      color: var(--text);
+    }
+    .button-ghost .arrow {
+      display: inline-block;
+      color: var(--accent-bright);
+      transition: transform 0.2s ease;
+    }
+    .button-ghost:hover .arrow { transform: translateY(2px); }
+    .hero-platform {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 19px;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+    }
+    .hero-platform span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-platform span + span::before {
+      content: "";
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--quiet);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .particle-stage {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 570px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      cursor: crosshair;
+    }
+    .particle-stage::before {
+      content: "";
+      position: absolute;
+      inset: 11%;
+      z-index: -1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 52% 47%, rgba(218, 122, 82, 0.14), transparent 43%),
+        radial-gradient(circle at 50% 52%, rgba(245, 240, 232, 0.06), transparent 62%);
+      filter: blur(18px);
+    }
+    .particle-stage::after {
+      content: "";
+      position: absolute;
+      inset: 7%;
+      border-radius: 50%;
+      background:
+        linear-gradient(rgba(245, 240, 232, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 240, 232, 0.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      -webkit-mask-image: radial-gradient(circle, #000 28%, transparent 72%);
+      mask-image: radial-gradient(circle, #000 28%, transparent 72%);
+      pointer-events: none;
+    }
+    .stage-orbit {
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(245, 240, 232, 0.09);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .orbit-one { inset: 2.5%; }
+    .orbit-two { inset: 13.5%; border-color: rgba(245, 240, 232, 0.045); }
+    .orbit-one::before,
+    .orbit-two::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -3px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(218, 122, 82, 0.85);
+    }
+    .orbit-one { animation: orbit 24s linear infinite; }
+    .orbit-two { animation: orbit 18s linear infinite reverse; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    .stage-cross {
+      position: absolute;
+      z-index: -1;
+      background: rgba(245, 240, 232, 0.08);
+      pointer-events: none;
+    }
+    .cross-x { left: 8%; right: 8%; top: 50%; height: 1px; }
+    .cross-y { top: 8%; bottom: 8%; left: 50%; width: 1px; }
+    .logo-fallback,
+    #logoParticles {
+      position: absolute;
+      inset: 13%;
+      width: 74%;
+      height: 74%;
+      margin: auto;
+      transition: opacity 0.8s ease;
+    }
+    .logo-fallback {
+      object-fit: contain;
+      opacity: 0.85;
+      filter: drop-shadow(0 0 26px rgba(218, 122, 82, 0.2));
+    }
+    #logoParticles {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+    .particle-stage.is-ready #logoParticles { opacity: 1; }
+    .particle-stage.is-ready .logo-fallback { opacity: 0; }
+    .stage-hud {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(245, 240, 232, 0.5);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      pointer-events: none;
+    }
+    .hud-top { top: 6.8%; left: 5.5%; }
+    .hud-top .signal-dot { width: 5px; height: 5px; box-shadow: 0 0 12px rgba(218, 122, 82, 0.8); }
+    .hud-top-right { top: 6.8%; right: 5.5%; left: auto; color: var(--accent-bright); }
+    .hud-bottom {
+      right: 5.5%;
+      bottom: 6.8%;
+      left: 5.5%;
+      justify-content: space-between;
+    }
+    .stage-label {
+      position: absolute;
+      right: 0;
+      bottom: -5px;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.13em;
+    }
+    .stage-note {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      width: min(100%, 570px);
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+    }
+    .stage-note .line {
+      width: 26px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .product-reveal {
+      position: relative;
+      z-index: 2;
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 40px auto 0;
+    }
+    .product-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 13px;
+    }
+    .window-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--quiet);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+    .window-label .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .preview-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(245, 240, 232, 0.025);
+    }
+    .preview-tabs button {
+      height: 30px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .preview-tabs button:hover { color: var(--text); }
+    .preview-tabs button[aria-selected="true"] {
+      background: rgba(245, 240, 232, 0.1);
+      color: var(--text);
+    }
+    .product-frame {
+      position: relative;
+      padding: 11px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: 25px;
+      background:
+        linear-gradient(135deg, rgba(245, 240, 232, 0.08), rgba(245, 240, 232, 0.015) 34%, rgba(218, 122, 82, 0.07));
+      box-shadow:
+        0 45px 140px rgba(0, 0, 0, 0.63),
+        0 0 0 1px rgba(0, 0, 0, 0.45) inset;
+    }
+    .product-frame::before {
+      content: "";
+      position: absolute;
+      top: -160px;
+      left: 12%;
+      width: 46%;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(218, 122, 82, 0.16);
+      filter: blur(70px);
+      pointer-events: none;
+    }
+    .product-viewport {
+      position: relative;
+      aspect-ratio: 2400 / 1401;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.38);
+      border-radius: 16px;
+      background: #1d1d1d;
+    }
+    .preview-panel {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.012);
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .preview-panel.is-active { opacity: 1; transform: scale(1); }
+    .preview-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+    }
+    .frame-corner {
+      position: absolute;
+      z-index: 2;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(245, 240, 232, 0.45);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner-tl { top: 18px; left: 18px; border-width: 1px 0 0 1px; }
+    .corner-tr { top: 18px; right: 18px; border-width: 1px 1px 0 0; }
+    .corner-bl { bottom: 18px; left: 18px; border-width: 0 0 1px 1px; }
+    .corner-br { right: 18px; bottom: 18px; border-width: 0 1px 1px 0; }
+    .product-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 4px 0;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+    }
+    .product-caption span:last-child { color: var(--text-soft); }
+
+    .section {
+      position: relative;
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 0 auto;
+      padding-top: 148px;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: clamp(36px, 7vw, 104px);
+      align-items: end;
+      margin-bottom: 50px;
+    }
+    .section-kicker,
+    .card-kicker,
+    .ai-kicker {
+      margin: 0 0 15px;
+      color: var(--accent-bright);
+    }
+    .section h2 {
+      margin: 0;
+      font-size: clamp(42px, 5.2vw, 70px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+    .section h2 .muted-line { color: var(--quiet); }
+    .section-lede {
+      max-width: 460px;
+      margin: 0 0 5px auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .bento-card {
+      --mx: 50%;
+      --my: 20%;
+      position: relative;
+      isolation: isolate;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 29px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(150deg, rgba(245, 240, 232, 0.045), rgba(245, 240, 232, 0.008) 52%),
+        rgba(18, 16, 13, 0.68);
+      transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      background: radial-gradient(400px circle at var(--mx) var(--my), rgba(218, 122, 82, 0.12), transparent 55%);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .bento-card:hover {
+      border-color: rgba(245, 240, 232, 0.2);
+      transform: translateY(-3px);
+    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card h3 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 2.4vw, 31px);
+      font-weight: 660;
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+    }
+    .bento-card p {
+      max-width: 48ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+    .card-camera { grid-column: span 7; min-height: 584px; }
+    .card-ai { grid-column: span 5; min-height: 584px; background: radial-gradient(620px 380px at 100% 0%, rgba(218, 122, 82, 0.17), transparent 63%), linear-gradient(150deg, rgba(245, 240, 232, 0.055), rgba(245, 240, 232, 0.008)), #17120e; }
+    .card-motion { grid-column: span 5; min-height: 478px; }
+    .card-captions { grid-column: span 3; min-height: 478px; }
+    .card-export { grid-column: span 4; min-height: 478px; }
+    .card-privacy { grid-column: span 12; min-height: 250px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr); gap: 36px; align-items: center; }
+
+    .scene-rack {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      margin-top: 26px;
+    }
+    .scene-main {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #211c16;
+    }
+    .scene-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.28s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+    }
+    .scene-main img.is-swapping { opacity: 0.18; transform: scale(1.025); filter: saturate(0.7); }
+    .scene-main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 30%, transparent 56%, rgba(0, 0, 0, 0.68)),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 42%);
+      pointer-events: none;
+    }
+    .scene-corners {
+      position: absolute;
+      z-index: 2;
+      inset: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+    .scene-label {
+      position: absolute;
+      z-index: 3;
+      top: 22px;
+      left: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(8, 8, 8, 0.38);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .scene-label .signal-dot { width: 4px; height: 4px; box-shadow: 0 0 8px rgba(218, 122, 82, 0.9); }
+    .scene-meta {
+      position: absolute;
+      z-index: 3;
+      right: 24px;
+      bottom: 22px;
+      left: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .scene-name {
+      display: block;
+      color: #fff;
+      font-size: 21px;
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+    .scene-sub {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255, 255, 255, 0.56);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+    .tone-bars {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      background: rgba(7, 7, 7, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .tone-bars i {
+      display: block;
+      width: 14px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--tone);
+    }
+    .scene-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .scene-button {
+      position: relative;
+      height: 42px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel);
+      cursor: pointer;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .scene-button img { width: 100%; height: 100%; object-fit: cover; }
+    .scene-button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 0 0 1px transparent inset;
+      transition: box-shadow 0.2s ease;
+    }
+    .scene-button:hover { opacity: 0.8; transform: translateY(-1px); }
+    .scene-button[aria-pressed="true"] {
+      opacity: 1;
+      border-color: rgba(241, 170, 132, 0.74);
+    }
+    .scene-button[aria-pressed="true"]::after {
+      box-shadow: 0 0 0 1px rgba(241, 170, 132, 0.8) inset;
+    }
+
+    .ai-console {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .console-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+      color: rgba(245, 240, 232, 0.38);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+    .chat-bubble {
+      max-width: 92%;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .chat-bubble.user {
+      align-self: flex-end;
+      border-color: rgba(218, 122, 82, 0.3);
+      border-bottom-right-radius: 4px;
+      background: rgba(218, 122, 82, 0.09);
+      color: var(--text-soft);
+    }
+    .chat-bubble.agent {
+      align-self: flex-start;
+      border-top-left-radius: 4px;
+      background: rgba(245, 240, 232, 0.045);
+      color: var(--text);
+    }
+    .agent-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+      color: var(--accent-bright);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+    .agent-title .signal-dot { width: 4px; height: 4px; }
+    .agent-task {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      color: var(--text-soft);
+      font-size: 11px;
+    }
+    .agent-task svg { width: 12px; height: 12px; flex: 0 0 auto; color: var(--accent-bright); }
+    .agent-undo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .motion-visual {
+      position: relative;
+      flex: 1;
+      min-height: 218px;
+      margin: 24px -6px -6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #1f1f1f;
+    }
+    .motion-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 44%;
+      opacity: 0.8;
+      transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+    }
+    .card-motion:hover .motion-visual img { transform: scale(1.025); opacity: 0.92; }
+    .motion-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 11, 9, 0.03), transparent 44%, rgba(12, 11, 9, 0.68));
+      pointer-events: none;
+    }
+    .zoom-path {
+      position: absolute;
+      z-index: 2;
+      right: 14%;
+      bottom: 19%;
+      width: 35%;
+      height: 26%;
+      border: 1px dashed rgba(241, 170, 132, 0.75);
+      border-radius: 7px;
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+      opacity: 0.75;
+    }
+    .motion-chip {
+      position: absolute;
+      z-index: 3;
+      top: 13px;
+      right: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(10, 10, 10, 0.52);
+      color: rgba(255, 255, 255, 0.75);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .motion-chip .signal-dot { width: 4px; height: 4px; }
+    .scan-line {
+      position: absolute;
+      z-index: 2;
+      top: -20%;
+      right: 0;
+      left: 0;
+      height: 34%;
+      background: linear-gradient(180deg, transparent, rgba(218, 122, 82, 0.11), transparent);
+      animation: scan 5.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes scan {
+      0%, 30% { transform: translateY(-30%); opacity: 0; }
+      45% { opacity: 1; }
+      74%, 100% { transform: translateY(360%); opacity: 0; }
+    }
+    .caption-demo {
+      margin-top: auto;
+      padding-top: 28px;
+    }
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 52px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .waveform i {
+      display: block;
+      width: 2px;
+      min-height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: 0.72;
+    }
+    .caption-copy {
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(245, 240, 232, 0.035);
+    }
+    .caption-copy span {
+      display: block;
+      line-height: 1.55;
+    }
+    .caption-copy span:first-child {
+      color: var(--text);
+      font-size: 12.5px;
+    }
+    .caption-copy span:last-child {
+      margin-top: 4px;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.03em;
+    }
+    .spec-display {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 38px;
+    }
+    .spec-display strong {
+      color: var(--text);
+      font-size: clamp(62px, 7vw, 96px);
+      font-weight: 700;
+      line-height: 0.82;
+      letter-spacing: -0.08em;
+    }
+    .spec-display span {
+      color: var(--accent-bright);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+    .spec-bars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 24px;
+    }
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 27px;
+      padding: 0 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(245, 240, 232, 0.025);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.05em;
+    }
+    .privacy-copy { max-width: 520px; }
+    .privacy-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 23px;
+    }
+    .privacy-badges span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 31px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text-soft);
+      font-size: 10px;
+    }
+    .privacy-badges span::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .privacy-visual {
+      position: relative;
+      min-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-left: 1px solid var(--line);
+    }
+    .privacy-visual::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border: 1px solid rgba(245, 240, 232, 0.08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(245, 240, 232, 0.018), 0 0 0 58px rgba(245, 240, 232, 0.012);
+    }
+    .privacy-lock {
+      position: relative;
+      z-index: 1;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(241, 170, 132, 0.3);
+      border-radius: 18px;
+      background: rgba(218, 122, 82, 0.08);
+      color: var(--accent-bright);
+      box-shadow: 0 0 48px rgba(218, 122, 82, 0.12);
+    }
+    .privacy-lock svg { width: 25px; height: 25px; }
+    .privacy-visual small {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+    }
+
+    .workflow-section { padding-top: 148px; }
+    .workflow-panel {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 5vw, 63px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(rgba(245, 240, 232, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 240, 232, 0.022) 1px, transparent 1px),
+        radial-gradient(550px circle at var(--mx) var(--my), rgba(218, 122, 82, 0.07), transparent 55%),
+        #100f0c;
+      background-size: 60px 60px, 60px 60px, auto, auto;
+    }
+    .workflow-panel::after {
+      content: "";
+      position: absolute;
+      top: -180px;
+      right: 0;
+      width: 520px;
+      height: 380px;
+      background: rgba(218, 122, 82, 0.07);
+      filter: blur(100px);
+      pointer-events: none;
+    }
+    .workflow-head {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 50px;
+      align-items: end;
+    }
+    .workflow-head h2 {
+      margin: 0;
+      font-size: clamp(40px, 4.8vw, 65px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+    .workflow-head p {
+      max-width: 390px;
+      margin: 0 0 6px auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .steps {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 70px;
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 27px;
+      right: 0;
+      left: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line-strong), var(--line), var(--line-soft));
+    }
+    .step {
+      position: relative;
+      min-width: 0;
+      padding-right: 16px;
+    }
+    .step-index {
+      position: relative;
+      z-index: 1;
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: #100f0c;
+      color: var(--quiet);
+      font-size: 10px;
+    }
+    .step:first-child .step-index {
+      border-color: rgba(241, 170, 132, 0.52);
+      color: var(--accent-bright);
+      box-shadow: 0 0 0 5px rgba(218, 122, 82, 0.05);
+    }
+    .step h3 {
+      margin: 22px 0 10px;
+      font-size: 22px;
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+    }
+    .step p {
+      min-height: 95px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+    .step-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 17px;
+    }
+    .step-tags span {
+      padding: 5px 7px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      letter-spacing: 0.03em;
+    }
+
+    .ai-section { padding-top: 148px; }
+    .ai-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(40px, 7vw, 94px);
+      align-items: center;
+    }
+    .ai-copy h2 {
+      margin: 0;
+      font-size: clamp(42px, 5.2vw, 70px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+    .ai-copy > p {
+      max-width: 440px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+    .ai-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .ai-list-item {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 11px;
+      align-items: start;
+    }
+    .ai-list-item .bullet {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+      border: 1px solid rgba(241, 170, 132, 0.24);
+      border-radius: 7px;
+      background: rgba(218, 122, 82, 0.06);
+      color: var(--accent-bright);
+    }
+    .ai-list-item .bullet svg { width: 11px; height: 11px; }
+    .ai-list-item strong {
+      display: block;
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 620;
+      line-height: 1.4;
+    }
+    .ai-list-item span {
+      display: block;
+      margin-top: 3px;
+      color: var(--quiet);
+      font-size: 11.5px;
+      line-height: 1.65;
+    }
+    .integrations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 30px;
+    }
+    .integrations span {
+      display: inline-flex;
+      align-items: center;
+      height: 29px;
+      padding: 0 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(245, 240, 232, 0.025);
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.03em;
+    }
+    .ai-panel {
+      position: relative;
+      padding: 15px;
+      border: 1px solid var(--line-strong);
+      border-radius: 25px;
+      background:
+        linear-gradient(145deg, rgba(245, 240, 232, 0.055), rgba(245, 240, 232, 0.012) 48%),
+        #11100d;
+      box-shadow: 0 36px 110px rgba(0, 0, 0, 0.5);
+    }
+    .ai-panel::before {
+      content: "";
+      position: absolute;
+      right: 8%;
+      bottom: -70px;
+      width: 300px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(218, 122, 82, 0.12);
+      filter: blur(75px);
+      pointer-events: none;
+    }
+    .ai-panel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 4px 7px 13px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(245, 240, 232, 0.18);
+    }
+    .window-dots i:first-child { background: rgba(218, 122, 82, 0.8); }
+    .ai-panel-body {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 24px 12px 13px;
+    }
+    .ai-panel .chat-bubble { max-width: 89%; padding: 16px 17px; font-size: 13px; }
+    .ai-panel .agent-task { padding: 6px 0; font-size: 12px; }
+    .ai-panel .agent-undo { margin-top: 10px; padding-top: 12px; font-size: 9px; }
+    .ai-panel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 9px 3px;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.05em;
+    }
+    .ai-panel-footer span { display: inline-flex; align-items: center; gap: 6px; }
+    .ai-panel-footer .signal-dot { width: 5px; height: 5px; }
+
+    .mcp-section { padding-top: 148px; }
+    .mcp-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+      gap: clamp(40px, 7vw, 98px);
+      align-items: end;
+    }
+    .mcp-head h2 {
+      margin: 0;
+      font-size: clamp(42px, 5.2vw, 70px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+    .mcp-head h2 .muted-line { color: var(--quiet); }
+    .mcp-copy { max-width: 470px; margin-left: auto; }
+    .mcp-copy > p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+    .mcp-connect {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 48px;
+      margin-top: 22px;
+      padding: 6px 8px 6px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 13px;
+      background: rgba(245, 240, 232, 0.045);
+      box-shadow: inset 0 1px rgba(245, 240, 232, 0.035);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .mcp-connect:hover {
+      border-color: rgba(241, 170, 132, 0.42);
+      background: rgba(218, 122, 82, 0.075);
+      transform: translateY(-1px);
+    }
+    .mcp-connect-mark {
+      display: grid;
+      place-items: center;
+      height: 28px;
+      padding: 0 8px;
+      border: 1px solid rgba(241, 170, 132, 0.22);
+      border-radius: 7px;
+      color: var(--accent-bright);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .mcp-connect-command { flex: 1; color: var(--text-soft); font-size: 12px; }
+    .mcp-connect-link {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .mcp-agents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 15px;
+    }
+    .mcp-agents span {
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.03em;
+    }
+    .mcp-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1.14fr) minmax(360px, 0.86fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .mcp-terminal {
+      --mx: 50%;
+      --my: 20%;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      background:
+        radial-gradient(560px circle at var(--mx) var(--my), rgba(218, 122, 82, 0.075), transparent 54%),
+        #0b0a08;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.38);
+    }
+    .mcp-terminal::before,
+    .mcp-terminal::after {
+      position: absolute;
+      left: 22px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .mcp-terminal::before { top: 20px; background: var(--accent); }
+    .mcp-terminal::after { top: 20px; left: 35px; background: rgba(245, 240, 232, 0.2); }
+    .mcp-terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 0 18px 0 51px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .mcp-terminal-bar .window-dots { display: none; }
+    .mcp-terminal-title {
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.03em;
+    }
+    .mcp-terminal-mode {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+    }
+    .mcp-terminal-mode i,
+    .mcp-footnote i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 12px rgba(241, 170, 132, 0.65);
+    }
+    .mcp-terminal-body { padding: 28px 25px 25px; }
+    .mcp-prompt {
+      display: flex;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .mcp-prompt span { color: var(--accent-bright); font-family: var(--font-mono); }
+    .mcp-tool-log { display: grid; }
+    .mcp-tool-log > div {
+      display: grid;
+      grid-template-columns: minmax(165px, 0.78fr) minmax(0, 1.22fr);
+      gap: 18px;
+      align-items: start;
+      padding: 13px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+    .mcp-tool-log code {
+      color: var(--accent-bright);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .mcp-tool-log p { margin: 0; }
+    .mcp-tool-log b {
+      display: block;
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .mcp-tool-log span {
+      display: block;
+      margin-top: 2px;
+      color: var(--quiet);
+      font-size: 10.5px;
+      line-height: 1.55;
+    }
+    .mcp-terminal-cursor {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 13px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.03em;
+    }
+    .mcp-terminal-cursor .signal-dot { width: 5px; height: 5px; }
+    .mcp-terminal-cursor i {
+      width: 6px;
+      height: 11px;
+      margin-left: 1px;
+      background: var(--accent-bright);
+      animation: blink 1.15s steps(1) infinite;
+    }
+    .mcp-card-stack {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+      min-width: 0;
+    }
+    .mcp-status-card,
+    .mcp-result-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(245, 240, 232, 0.045), rgba(245, 240, 232, 0.008) 55%),
+        #12100d;
+    }
+    .mcp-status-card { padding: 24px 25px; }
+    .mcp-card-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .mcp-card-label .signal-dot { width: 6px; height: 6px; }
+    .mcp-status-lines {
+      display: grid;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 14px 16px;
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .mcp-status-lines p {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 10px;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      line-height: 1.6;
+    }
+    .mcp-status-lines time { color: var(--quiet); }
+    .mcp-result-card { display: flex; flex-direction: column; padding: 24px 25px 20px; }
+    .mcp-result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .mcp-result-head > div > span {
+      color: var(--accent-bright);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+    .mcp-result-head h3 {
+      margin: 5px 0 0;
+      font-size: 20px;
+      font-weight: 680;
+      letter-spacing: -0.035em;
+    }
+    .mcp-result-count {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 8px;
+    }
+    .mcp-result-list { display: grid; gap: 7px; margin-top: 21px; }
+    .mcp-result-list > div {
+      display: grid;
+      grid-template-columns: 50px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      background: rgba(245, 240, 232, 0.025);
+    }
+    .mcp-result-list span {
+      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.04em;
+    }
+    .mcp-result-list b { color: var(--text-soft); font-size: 11px; font-weight: 560; }
+    .mcp-result-list em {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-style: normal;
+      white-space: nowrap;
+    }
+    .mcp-result-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--quiet);
+      font-size: 10px;
+    }
+    .mcp-result-footer strong {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 10px;
+      font-weight: 680;
+    }
+    .mcp-footnote {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--quiet);
+      font-size: 10px;
+    }
+    .mcp-footnote span { display: inline-flex; align-items: center; gap: 8px; }
+    .mcp-footnote a { color: var(--text-soft); transition: color 0.2s ease; }
+    .mcp-footnote a:hover { color: var(--text); }
+
+    .final {
+      position: relative;
+      margin-top: 155px;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(800px 400px at 50% 40%, rgba(218, 122, 82, 0.14), transparent 62%),
+        linear-gradient(180deg, rgba(245, 240, 232, 0.018), transparent 55%),
+        #0b0a08;
+    }
+    .final::before,
+    .final::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+    .final::before {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(transparent, rgba(245, 240, 232, 0.09), transparent);
+    }
+    .final::after {
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 240, 232, 0.07), transparent);
+    }
+    .final-shell {
+      position: relative;
+      z-index: 1;
+      width: min(980px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 118px 0 122px;
+      text-align: center;
+    }
+    .final-mark {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: min(62vw, 620px);
+      opacity: 0.045;
+      transform: translate(-50%, -50%);
+      filter: blur(0.5px);
+      pointer-events: none;
+    }
+    .final .eyebrow { justify-content: center; color: var(--accent-bright); }
+    .final h2 {
+      margin: 23px 0 20px;
+      font-size: clamp(50px, 7.4vw, 98px);
+      font-weight: 720;
+      line-height: 0.98;
+      letter-spacing: -0.075em;
+      text-wrap: balance;
+    }
+    .final p {
+      max-width: 550px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .final-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 33px;
+    }
+    .final-note {
+      margin-top: 18px !important;
+      color: var(--quiet) !important;
+      font-family: var(--font-mono);
+      font-size: 9px !important;
+      letter-spacing: 0.06em;
+    }
+
+    .site-footer {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 35px 0 38px;
+      color: var(--quiet);
+      font-size: 10px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+    .footer-brand img { width: 17px; height: 17px; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 19px;
+    }
+    .footer-links a { transition: color 0.2s ease; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-meta { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.02em; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    @media (max-width: 1080px) {
+      .desktop-nav { gap: 20px; }
+      .hero-shell {
+        grid-template-columns: minmax(0, 1fr) minmax(360px, 0.8fr);
+        gap: 24px;
+      }
+      .hero h1 { font-size: clamp(54px, 7.1vw, 80px); }
+      .card-camera { grid-column: span 12; }
+      .card-ai { grid-column: span 6; min-height: 540px; }
+      .card-motion { grid-column: span 6; min-height: 540px; }
+      .card-captions { grid-column: span 6; min-height: 380px; }
+      .card-export { grid-column: span 6; min-height: 380px; }
+      .card-privacy { grid-column: span 12; }
+      .steps { gap: 30px; }
+      .step p { min-height: 120px; }
+    }
+
+    @media (max-width: 880px) {
+      .nav-shell { height: 68px; }
+      .desktop-nav { display: none; }
+      .hero { padding-top: 112px; }
+      .hero-shell {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        gap: 48px;
+      }
+      .hero-visual {
+        order: -1;
+        align-items: center;
+      }
+      .particle-stage { width: min(78vw, 520px); }
+      .stage-note { justify-content: center; width: min(78vw, 520px); }
+      .hero-copy { text-align: center; }
+      .eyebrow, .hero-actions, .hero-platform { justify-content: center; }
+      .hero-lede { margin-right: auto; margin-left: auto; }
+      .hero h1 { font-size: clamp(56px, 10vw, 84px); }
+      .product-reveal { margin-top: 55px; }
+      .section, .workflow-section, .ai-section, .mcp-section { padding-top: 112px; }
+      .section-head,
+      .workflow-head,
+      .ai-layout,
+      .mcp-head {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      .section-lede, .workflow-head p { margin-left: 0; }
+      .section-lede { max-width: 600px; }
+      .card-ai, .card-motion { grid-column: span 12; }
+      .card-captions, .card-export { grid-column: span 6; }
+      .card-privacy {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .privacy-visual {
+        min-height: 180px;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+      .steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 24px;
+        margin-top: 52px;
+      }
+      .steps::before { display: none; }
+      .step { padding-right: 0; }
+      .step p { min-height: 104px; }
+      .ai-layout { gap: 48px; }
+      .ai-panel { max-width: 660px; }
+      .mcp-copy { margin-left: 0; }
+      .mcp-showcase { grid-template-columns: 1fr; gap: 16px; }
+      .mcp-card-stack {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+      }
+      .final { margin-top: 112px; }
+    }
+
+    @media (max-width: 620px) {
+      .nav-shell, .hero-shell, .product-reveal, .section, .site-footer {
+        width: min(var(--max-width), calc(100% - 32px));
+      }
+      .nav-shell { height: 64px; }
+      .brand { font-size: 14px; }
+      .hero { padding-top: 107px; }
+      .hero-shell { gap: 36px; }
+      .particle-stage { width: min(88vw, 430px); }
+      .stage-note { width: min(88vw, 430px); }
+      .stage-hud { font-size: 7px; }
+      .hero h1 {
+        margin-top: 21px;
+        font-size: clamp(48px, 14.6vw, 68px);
+        letter-spacing: -0.075em;
+      }
+      .hero-lede { font-size: 15px; line-height: 1.72; }
+      .hero-actions { flex-direction: column; align-items: stretch; margin-top: 29px; }
+      .button { width: 100%; }
+      .hero-platform { gap: 7px; font-size: 8px; }
+      .hero-platform span:nth-child(3) { display: none; }
+      .product-toolbar { align-items: flex-start; flex-direction: column; gap: 11px; }
+      .product-frame { padding: 7px; border-radius: 18px; }
+      .product-viewport { border-radius: 12px; }
+      .product-caption { align-items: flex-start; flex-direction: column; gap: 6px; padding-top: 12px; }
+      .frame-corner { display: none; }
+      .section, .workflow-section, .ai-section, .mcp-section { padding-top: 92px; }
+      .section h2, .workflow-head h2, .ai-copy h2 { font-size: clamp(38px, 11.5vw, 52px); }
+      .section-lede, .workflow-head p, .ai-copy > p { font-size: 14px; }
+      .bento { gap: 12px; }
+      .bento-card { padding: 23px; }
+      .card-camera { min-height: 545px; }
+      .card-ai, .card-motion, .card-captions, .card-export { grid-column: span 12; min-height: 0; }
+      .card-captions, .card-export { min-height: 340px; }
+      .card-camera { min-height: 545px; }
+      .card-ai { min-height: 515px; }
+      .bento-card h3 { font-size: 26px; }
+      .scene-strip { gap: 4px; }
+      .scene-button { height: 34px; }
+      .scene-name { font-size: 18px; }
+      .scene-meta { right: 18px; bottom: 17px; left: 18px; }
+      .scene-label { top: 18px; left: 18px; }
+      .card-privacy { min-height: 0; }
+      .privacy-visual { min-height: 150px; }
+      .workflow-panel { padding: 25px 20px 30px; border-radius: 22px; }
+      .workflow-head h2 { font-size: clamp(31px, 9.8vw, 42px); }
+      .steps { grid-template-columns: 1fr; gap: 38px; }
+      .step p { min-height: 0; }
+      .ai-panel { padding: 10px; border-radius: 19px; }
+      .ai-panel-body { padding: 20px 6px 10px; }
+      .ai-panel .chat-bubble { max-width: 100%; }
+      .ai-panel-footer { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .mcp-connect {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 10px;
+      }
+      .mcp-connect-command { flex-basis: calc(100% - 56px); }
+      .mcp-connect-link { width: 100%; text-align: center; }
+      .mcp-showcase { margin-top: 34px; }
+      .mcp-terminal { border-radius: 19px; }
+      .mcp-terminal-bar { padding-right: 14px; }
+      .mcp-terminal-mode { font-size: 7px; }
+      .mcp-terminal-body { padding: 23px 18px 20px; }
+      .mcp-tool-log > div { grid-template-columns: 1fr; gap: 4px; }
+      .mcp-card-stack { grid-template-columns: 1fr; }
+      .mcp-status-card, .mcp-result-card { padding: 21px 20px; border-radius: 18px; }
+      .mcp-result-list > div { grid-template-columns: 45px minmax(0, 1fr) auto; }
+      .mcp-result-footer { align-items: flex-start; }
+      .mcp-footnote { align-items: flex-start; flex-direction: column; gap: 9px; line-height: 1.7; }
+      .final { margin-top: 92px; }
+      .final-shell { width: min(100% - 32px, 700px); padding: 92px 0 98px; }
+      .final h2 { font-size: clamp(47px, 13vw, 68px); }
+      .final-actions { flex-direction: column; align-items: stretch; }
+      .final-note { line-height: 1.8; }
+      .site-footer { align-items: flex-start; flex-direction: column; gap: 17px; padding: 29px 0 31px; }
+      .footer-links { gap: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      [data-reveal] { opacity: 1; transform: none; }
+      .scan-line { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="ARay Studio 首页">
+        <span class="brand-symbol"><img src="images/logo-mark.svg" alt="" width="25" height="25"></span>
+        <span>ARay Studio</span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="#workflow">工作流</a>
+        <a href="#ai">AI 剪辑</a>
+        <a href="#mcp">MCP</a>
+        <a href="docs/">使用文档</a>
+        <a href="changelog/">版本更新</a>
+        <a href="#download">下载</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <div class="eyebrow" data-reveal>
+            <span class="signal-dot" aria-hidden="true"></span>
+            macOS NATIVE SCREEN STUDIO
+            <span class="divider">/</span>
+            <span>0.4.1</span>
+          </div>
+          <h1 data-reveal style="--reveal-delay: 70ms">
+            <span>把录屏，</span>
+            <span class="accent-line">做成作品</span>
+          </h1>
+          <p class="hero-lede" data-reveal style="--reveal-delay: 140ms">
+            ARay Studio 把录制、人像抠像、自动运镜、双语字幕与 AI 包装，收进同一个工作台。
+            <strong>镜头里的你，和屏幕里的内容，从录制那一刻就是成片状态。</strong>
+          </p>
+          <div class="hero-actions" data-reveal style="--reveal-delay: 210ms">
+            <a class="button button-primary" href="https://github.com/nexsjournal/aray-studio-site/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.55 12.54c.02 2.46 2.16 3.28 2.19 3.3-.02.05-.34 1.16-1.13 2.29-.68.99-1.39 1.97-2.5 1.99-1.09.02-1.45-.65-2.7-.65-1.24 0-1.64.63-2.7.67-1.08.04-1.9-1.08-2.58-2.06-1.4-2.03-2.47-5.74-1.03-8.25.71-1.25 1.99-2.04 3.37-2.06 1.06-.02 2.06.71 2.7.71.64 0 1.85-.88 3.12-.75.53.02 2.02.21 2.98 1.61-.08.05-1.78 1.04-1.72 3.2ZM14.65 5.68c.57-.7.96-1.66.85-2.62-.82.03-1.8.55-2.39 1.24-.53.61-.99 1.59-.87 2.53.91.07 1.84-.46 2.41-1.15Z"/></svg>
+              下载 for macOS
+            </a>
+            <a class="button button-ghost" href="#features">看完整功能 <span class="arrow">↓</span></a>
+          </div>
+          <div class="hero-platform" data-reveal style="--reveal-delay: 280ms">
+            <span>macOS 14+</span>
+            <span>Apple Silicon</span>
+            <span>本地处理 · 可撤销</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="particle-stage" id="particleStage" role="img" aria-label="由粒子组成的 ARay Studio logo，可移动指针交互">
+            <div class="stage-orbit orbit-one" aria-hidden="true"></div>
+            <div class="stage-orbit orbit-two" aria-hidden="true"></div>
+            <div class="stage-cross cross-x" aria-hidden="true"></div>
+            <div class="stage-cross cross-y" aria-hidden="true"></div>
+            <div class="stage-hud hud-top"><span class="signal-dot" aria-hidden="true"></span> LIVE / LOCAL VISION</div>
+            <div class="stage-hud hud-top hud-top-right">SIGNAL / 01</div>
+            <img class="logo-fallback" src="images/logo-mark.svg" alt="ARay Studio logo" width="1024" height="1024">
+            <canvas id="logoParticles" aria-hidden="true"></canvas>
+            <div class="stage-hud hud-bottom" aria-hidden="true"><span>ARAY / MARK</span><span>60 FPS</span></div>
+            <div class="stage-label" aria-hidden="true">PARTICLE IDENTITY / INTERACTIVE</div>
+          </div>
+          <div class="stage-note" aria-hidden="true"><span class="line"></span>移动指针，打散重组。</div>
+        </div>
+      </div>
+
+      <div class="product-reveal" data-reveal style="--reveal-delay: 120ms">
+        <div class="product-toolbar">
+          <div class="window-label"><span class="dot" aria-hidden="true"></span> THE STUDIO / 01</div>
+          <div class="preview-tabs" role="tablist" aria-label="界面预览">
+            <button type="button" role="tab" id="tab-editor" aria-selected="true" aria-controls="panel-editor" data-preview-tab="editor">编辑器</button>
+            <button type="button" role="tab" id="tab-motion" aria-selected="false" aria-controls="panel-motion" data-preview-tab="motion">运镜</button>
+          </div>
+        </div>
+        <div class="product-frame">
+          <div class="frame-corner corner-tl" aria-hidden="true"></div>
+          <div class="frame-corner corner-tr" aria-hidden="true"></div>
+          <div class="frame-corner corner-bl" aria-hidden="true"></div>
+          <div class="frame-corner corner-br" aria-hidden="true"></div>
+          <div class="product-viewport">
+            <div class="preview-panel is-active" id="panel-editor" role="tabpanel" aria-labelledby="tab-editor" data-preview-panel="editor">
+              <img src="images/editor.png?v=20261213b" alt="ARay Studio 编辑器：左侧 AI 助手、画面预览、摄像头设置与多轨时间线" width="2400" height="1401">
+            </div>
+            <div class="preview-panel" id="panel-motion" role="tabpanel" aria-labelledby="tab-motion" aria-hidden="true" data-preview-panel="motion">
+              <img src="images/motion.png?v=20261213" alt="ARay Studio 运镜界面：缩放焦点、曲线与时间线片段" width="2400" height="1401" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="product-caption">
+          <span>素材、字幕、AI、预览与多轨时间线，在同一个窗口里。</span>
+          <span>ACTUAL INTERFACE · 2× RETINA</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="section-kicker">01 / CAPABILITIES</p>
+          <h2>硬活都做了，<br><span class="muted-line">你只负责讲</span></h2>
+        </div>
+        <p class="section-lede" data-reveal style="--reveal-delay: 90ms">
+          不是把一堆按钮摆在一起。每个工具都为同一件事服务：让一段屏幕内容更快变成能发布的作品。
+        </p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card card-camera" data-reveal>
+          <p class="card-kicker">CAMERA / VISION</p>
+          <h3>不用绿幕，<br>人物已经在画面里</h3>
+          <p>系统 Vision 在本机完成人像分割。背景可以是模糊、纯色、你的图片，或六套内置工作室场景；肤色与色温会自动接上。</p>
+          <div class="scene-rack">
+            <div class="scene-main">
+              <img id="sceneMain" src="images/backgrounds/italian-modern.jpg" alt="ARay Studio 内置摄像头背景：意式风" width="640" height="360">
+              <div class="scene-corners" aria-hidden="true"></div>
+              <div class="scene-label"><span class="signal-dot" aria-hidden="true"></span> LIVE BACKGROUND</div>
+              <div class="scene-meta">
+                <div>
+                  <span class="scene-name" id="sceneName">意式风</span>
+                  <span class="scene-sub">BUILT-IN / AUTO TONE</span>
+                </div>
+                <div class="tone-bars" aria-hidden="true">
+                  <i style="--tone:#d9c5ad"></i>
+                  <i style="--tone:#b59172"></i>
+                  <i style="--tone:#7f6755"></i>
+                  <i style="--tone:#4d4b47"></i>
+                  <i style="--tone:#2c3033"></i>
+                </div>
+              </div>
+            </div>
+            <div class="scene-strip" role="group" aria-label="切换内置背景">
+              <button class="scene-button" type="button" aria-pressed="true" data-scene-src="images/backgrounds/italian-modern.jpg" data-scene-name="意式风" aria-label="切换意式风背景">
+                <img src="images/backgrounds/italian-modern.jpg" alt="" width="640" height="360">
+              </button>
+              <button class="scene-button" type="button" aria-pressed="false" data-scene-src="images/backgrounds/wood-warm.jpg" data-scene-name="原木风" aria-label="切换原木风背景">
+                <img src="images/backgrounds/wood-warm.jpg" alt="" width="640" height="360" loading="lazy">
+              </button>
+              <button class="scene-button" type="button" aria-pressed="false" data-scene-src="images/backgrounds/italian-warm.jpg" data-scene-name="海浪风" aria-label="切换海浪风背景">
+                <img src="images/backgrounds/italian-warm.jpg" alt="" width="640" height="360" loading="lazy">
+              </button>
+              <button class="scene-button" type="button" aria-pressed="false" data-scene-src="images/backgrounds/wabi-sabi.jpg" data-scene-name="侘寂风" aria-label="切换侘寂风背景">
+                <img src="images/backgrounds/wabi-sabi.jpg" alt="" width="640" height="360" loading="lazy">
+              </button>
+              <button class="scene-button" type="button" aria-pressed="false" data-scene-src="images/backgrounds/cyberpunk-neon.jpg" data-scene-name="赛博风" aria-label="切换赛博风背景">
+                <img src="images/backgrounds/cyberpunk-neon.jpg" alt="" width="640" height="360" loading="lazy">
+              </button>
+              <button class="scene-button" type="button" aria-pressed="false" data-scene-src="images/backgrounds/new-chinese.jpg" data-scene-name="新中式风" aria-label="切换新中式风背景">
+                <img src="images/backgrounds/new-chinese.jpg" alt="" width="640" height="360" loading="lazy">
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card card-ai" data-reveal style="--reveal-delay: 80ms">
+          <p class="card-kicker">AI / DIRECTOR</p>
+          <h3>把重复劳动，<br>从时间线里拿走</h3>
+          <p>AI 精剪先给出停顿、气口与口水词方案，确认后再应用；双语字幕、说明动效与音效也可以交给 AI，修改都能一步撤销。</p>
+          <div class="ai-console" aria-label="AI 对话示意">
+            <div class="console-head"><span>ARAY AI / PROJECT: LAUNCH DEMO</span><span>LOCAL + CLI</span></div>
+            <div class="chat-bubble user">把停顿剪掉，生成中英双语字幕，再在三个重点处补关键词动效。</div>
+            <div class="chat-bubble agent">
+              <div class="agent-title"><span class="signal-dot" aria-hidden="true"></span> DONE IN 18.4S</div>
+              <div class="agent-task"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m5 12 4.2 4.2L19 6.5"/></svg> 3 处停顿已清理</div>
+              <div class="agent-task"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m5 12 4.2 4.2L19 6.5"/></svg> 42 条字幕已对齐</div>
+              <div class="agent-task"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m5 12 4.2 4.2L19 6.5"/></svg> 6 个动效已加入时间线</div>
+              <div class="agent-undo">↶ 全部修改已合并为一步撤销</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card card-motion" data-reveal>
+          <p class="card-kicker">MOTION / AUTO FOLLOW</p>
+          <h3>镜头追着重点走</h3>
+          <p>自动跟随光标与点击，也能手动缩放、做屏幕 3D 和缓缓推进。跨切点的光标保持连续，镜头不会突然跳。</p>
+          <div class="motion-visual">
+            <img src="images/motion.png?v=20261213" alt="ARay Studio 的运镜与缩放控制界面" width="2400" height="1401" loading="lazy">
+            <div class="motion-chip"><span class="signal-dot" aria-hidden="true"></span> AUTO ZOOM / 1.6×</div>
+            <div class="zoom-path" aria-hidden="true"></div>
+            <div class="scan-line" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <article class="bento-card card-captions" data-reveal style="--reveal-delay: 70ms">
+          <p class="card-kicker">CAPTIONS / LOCAL</p>
+          <h3>说得自然，<br>字幕也自然</h3>
+          <p>本机识别，按实际开口时间对齐，保留口语节奏；支持双语与 SRT 导入导出。</p>
+          <div class="caption-demo">
+            <div class="waveform" id="captionWave" aria-hidden="true"></div>
+            <div class="caption-copy">
+              <span>先把原声听一遍，再开始剪。</span>
+              <span>LISTEN FIRST, THEN CUT.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card card-export" data-reveal style="--reveal-delay: 120ms">
+          <p class="card-kicker">OUTPUT / 4K</p>
+          <h3>从快速返片，<br>到 4K 母版</h3>
+          <p>MP4（H.264 / HEVC）或 M4A；1080p、1440p、4K；30 / 60 fps。项目随时继续打开编辑。</p>
+          <div class="spec-display"><strong>4K</strong><span>/ 60 FPS</span></div>
+          <div class="spec-bars">
+            <span class="spec-pill">H.264</span>
+            <span class="spec-pill">HEVC</span>
+            <span class="spec-pill">M4A</span>
+            <span class="spec-pill">1080p — 4K</span>
+          </div>
+        </article>
+
+        <article class="bento-card card-privacy" data-reveal>
+          <div class="privacy-copy">
+            <p class="card-kicker">PRIVACY / LOCAL FIRST</p>
+            <h3>素材留在你的 Mac</h3>
+            <p>核心抠像、字幕识别、项目与导出都在本机完成。需要外部 API 时，由你决定接入什么。</p>
+            <div class="privacy-badges">
+              <span>本机 Vision</span>
+              <span>本机识别</span>
+              <span>项目独立素材</span>
+            </div>
+          </div>
+          <div class="privacy-visual" aria-hidden="true">
+            <div class="privacy-lock">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14v2.5" stroke-linecap="round"/></svg>
+            </div>
+            <small>NO CLOUD REQUIRED</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section workflow-section" id="workflow">
+      <div class="workflow-panel glow-target" data-reveal>
+        <div class="workflow-head">
+          <div>
+            <p class="section-kicker">02 / FROM RECORD TO RELEASE</p>
+            <h2>按下录制，<br>剩下交给工作台</h2>
+          </div>
+          <p>一条连续的路径，不在录制、修图、剪辑、字幕软件之间来回搬文件。</p>
+        </div>
+        <div class="steps">
+          <article class="step" data-reveal>
+            <div class="step-index">01</div>
+            <h3>录制</h3>
+            <p>显示器、窗口、区域，或通过数据线连接 iPhone / iPad。画面、麦克风与系统声音一起收进来。</p>
+            <div class="step-tags"><span>屏幕</span><span>摄像头</span><span>系统声音</span></div>
+          </article>
+          <article class="step" data-reveal style="--reveal-delay: 70ms">
+            <div class="step-index">02</div>
+            <h3>出镜</h3>
+            <p>先选背景、肤色和构图。抠像、美颜、瘦脸与色彩调整实时生效，录下来就是最终的样子。</p>
+            <div class="step-tags"><span>实时抠像</span><span>六套场景</span><span>美颜瘦脸</span></div>
+          </article>
+          <article class="step" data-reveal style="--reveal-delay: 140ms">
+            <div class="step-index">03</div>
+            <h3>剪辑</h3>
+            <p>多轨时间线、自动运镜、字幕和 AI 包装接在同一张画布上。分割、变速、定格帧和波纹删剪都在这里。</p>
+            <div class="step-tags"><span>AI 精剪</span><span>双语字幕</span><span>AI 包装</span></div>
+          </article>
+          <article class="step" data-reveal style="--reveal-delay: 210ms">
+            <div class="step-index">04</div>
+            <h3>导出</h3>
+            <p>直接出 H.264 / HEVC 视频或 M4A 音频。1080p 到 4K、30 / 60 fps，随时返回项目继续改。</p>
+            <div class="step-tags"><span>4K</span><span>60 FPS</span><span>MP4 · M4A</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ai-section" id="ai">
+      <div class="ai-layout">
+        <div class="ai-copy" data-reveal>
+          <p class="ai-kicker">03 / ARAY AI</p>
+          <h2>一句话，<br>把粗剪推成成片</h2>
+          <p>AI 助手不是另一个窗口。它读得到当前项目、口播与画面，在 ARay Studio 的时间线上直接完成修改。</p>
+          <div class="ai-list">
+            <div class="ai-list-item">
+              <span class="bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg></span>
+              <div><strong>AI 精剪</strong><span>停顿阈值、保留气口与口水词统计，先看方案再应用。</span></div>
+            </div>
+            <div class="ai-list-item">
+              <span class="bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg></span>
+              <div><strong>双语字幕</strong><span>本机识别、按开口时间对齐，支持 SRT 导入导出。</span></div>
+            </div>
+            <div class="ai-list-item">
+              <span class="bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg></span>
+              <div><strong>原生动效</strong><span>读取定剪口播，补说明层、关键词高亮、运镜与音效。</span></div>
+            </div>
+            <div class="ai-list-item">
+              <span class="bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg></span>
+              <div><strong>一步撤销</strong><span>每一轮修改合并成一步，随时回到上一版。</span></div>
+            </div>
+          </div>
+          <div class="integrations" aria-label="支持的 AI 工具">
+            <span>Codex</span><span>Claude Code</span><span>Antigravity CLI</span><span>OpenAI 兼容 API</span>
+          </div>
+        </div>
+
+        <div class="ai-panel" data-reveal style="--reveal-delay: 100ms">
+          <div class="ai-panel-bar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="window-label">ARAY AI / ACTIVE PROJECT</div>
+          </div>
+          <div class="ai-panel-body">
+            <div class="chat-bubble user">把停顿剪掉，生成中英双语字幕，再在三个重点处补关键词动效。</div>
+            <div class="chat-bubble agent">
+              <div class="agent-title"><span class="signal-dot" aria-hidden="true"></span> WORKING ON TIMELINE / 18.4S</div>
+              <div class="agent-task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg> 3 处停顿已清理</div>
+              <div class="agent-task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg> 42 条字幕已对齐</div>
+              <div class="agent-task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg> 6 个动效已加入时间线</div>
+              <div class="agent-undo">↶ 全部修改已合并为一步撤销</div>
+            </div>
+          </div>
+          <div class="ai-panel-footer">
+            <span><span class="signal-dot" aria-hidden="true"></span> 项目保持可编辑</span>
+            <span>LOCAL RECOGNITION · USER-CONTROLLED API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mcp-section" id="mcp">
+      <div class="mcp-head">
+        <div data-reveal>
+          <p class="section-kicker">04 / EXTERNAL AGENTS</p>
+          <h2>你的 AI Agent，<br><span class="muted-line">也会用 ARay Studio。</span></h2>
+        </div>
+        <div class="mcp-copy" data-reveal style="--reveal-delay: 90ms">
+          <p>在 App 里完成连接，Claude Code、Codex 或其他兼容 MCP 的 Agent 就能读取当前项目、分析口播、剪辑时间线、校对字幕并制作动效。</p>
+          <a class="mcp-connect" href="docs/#mcp">
+            <span class="mcp-connect-mark">MCP</span>
+            <span class="mcp-connect-command">设置 → AI → 在其他工具中使用</span>
+            <span class="mcp-connect-link">配置指南 ↗</span>
+          </a>
+          <div class="mcp-agents" aria-label="支持的 MCP 客户端">
+            <span>Codex</span>
+            <span>Claude Code</span>
+            <span>Antigravity CLI</span>
+            <span>OpenCode</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcp-showcase">
+        <article class="mcp-terminal glow-target" data-reveal aria-label="外部 Agent 调用 ARay Studio MCP 的编辑演示">
+          <div class="mcp-terminal-bar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="mcp-terminal-title">Claude Code × ARay Studio</span>
+            <span class="mcp-terminal-mode"><i></i> LOCAL MCP</span>
+          </div>
+          <div class="mcp-terminal-body">
+            <p class="mcp-prompt"><span>›</span> 把刚录的产品演示剪紧一点，再对齐中英双语字幕，最后补三个关键词动效。</p>
+            <div class="mcp-tool-log">
+              <div>
+                <code>project_summary</code>
+                <p><b>读取当前项目</b><span>42.6 秒 · 6 条轨道</span></p>
+              </div>
+              <div>
+                <code>audio_analyze_edits</code>
+                <p><b>分析口播与声学边界</b><span>找到 3 处长停顿与 7 处重说</span></p>
+              </div>
+              <div>
+                <code>timeline_cut</code>
+                <p><b>提交批量波纹剪辑</b><span>12 处修改已同步到时间线</span></p>
+              </div>
+              <div>
+                <code>subtitles_set_from_words</code>
+                <p><b>生成中英双语字幕</b><span>42 条字幕按开口时间对齐</span></p>
+              </div>
+              <div>
+                <code>html_create</code>
+                <p><b>添加原生说明动效</b><span>3 个关键词镜头已加入项目</span></p>
+              </div>
+            </div>
+            <p class="mcp-terminal-cursor"><span class="signal-dot" aria-hidden="true"></span> 修改已发送到 ARay Studio<i aria-hidden="true"></i></p>
+          </div>
+        </article>
+
+        <div class="mcp-card-stack" data-reveal style="--reveal-delay: 100ms">
+          <article class="mcp-status-card">
+            <div class="mcp-card-label">
+              <span class="signal-dot" aria-hidden="true"></span>
+              Claude Code 正在编辑
+            </div>
+            <div class="mcp-status-lines">
+              <p><time>00:41</time><span>已读取项目与当前时间线</span></p>
+              <p><time>01:12</time><span>正在核对口播、字幕与画面边界</span></p>
+              <p><time>01:30</time><span>修改已同步，全部可撤销</span></p>
+            </div>
+          </article>
+
+          <article class="mcp-result-card">
+            <div class="mcp-result-head">
+              <div>
+                <span>PROJECT UPDATE</span>
+                <h3>项目修改 · 4 项</h3>
+              </div>
+              <span class="mcp-result-count">MCP</span>
+            </div>
+            <div class="mcp-result-list">
+              <div><span>时间线</span><b>3 处停顿已清理</b><em>−3.6s</em></div>
+              <div><span>字幕</span><b>42 条双语字幕</b><em>已对齐</em></div>
+              <div><span>动效</span><b>原生 HTML 说明层</b><em>已加入</em></div>
+              <div><span>声音</span><b>口播与配乐已平衡</b><em>已应用</em></div>
+            </div>
+            <div class="mcp-result-footer">
+              <span>全部修改合并为一步撤销</span>
+              <strong>同步完成</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="mcp-footnote" data-reveal>
+        <span><i aria-hidden="true"></i> 仅通过 127.0.0.1 连接正在运行的 ARay Studio</span>
+        <a href="https://github.com/nexsjournal/aray-studio-mcp" target="_blank" rel="noopener">查看开源 MCP 项目 ↗</a>
+      </div>
+    </section>
+
+    <section class="final" id="download">
+      <img class="final-mark" src="images/logo-mark.svg" alt="" width="1024" height="1024" loading="lazy">
+      <div class="final-shell" data-reveal>
+        <div class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> READY WHEN YOU ARE</div>
+        <h2>录屏结束,<br>作品已经完成</h2>
+        <p>从屏幕录制到人物出镜，ARay Studio 把最耗时的部分提前做完。下载后打开，第一段录屏就可以开始。</p>
+        <div class="final-actions">
+          <a class="button button-primary" href="https://github.com/nexsjournal/aray-studio-site/releases/latest" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.55 12.54c.02 2.46 2.16 3.28 2.19 3.3-.02.05-.34 1.16-1.13 2.29-.68.99-1.39 1.97-2.5 1.99-1.09.02-1.45-.65-2.7-.65-1.24 0-1.64.63-2.7.67-1.08.04-1.9-1.08-2.58-2.06-1.4-2.03-2.47-5.74-1.03-8.25.71-1.25 1.99-2.04 3.37-2.06 1.06-.02 2.06.71 2.7.71.64 0 1.85-.88 3.12-.75.53.02 2.02.21 2.98 1.61-.08.05-1.78 1.04-1.72 3.2ZM14.65 5.68c.57-.7.96-1.66.85-2.62-.82.03-1.8.55-2.39 1.24-.53.61-.99 1.59-.87 2.53.91.07 1.84-.46 2.41-1.15Z"/></svg>
+            下载 ARay Studio
+          </a>
+          <a class="button button-ghost" href="docs/">使用文档 <span class="arrow">↗</span></a>
+        </div>
+        <p class="final-note">macOS 14+ · Apple Silicon · 本机处理。首次打开如有拦截，请在「隐私与安全性」中允许。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top"><img src="images/logo-mark.svg" alt="" width="17" height="17">ARay Studio</a>
+    <div class="footer-links">
+      <a href="docs/">使用文档</a>
+      <a href="changelog/">版本更新</a>
+      <a href="#mcp">MCP</a>
+      <a href="https://github.com/nexsjournal/aray-studio-site/releases/latest" target="_blank" rel="noopener">Releases</a>
+      <a href="design-tokens.html">设计规范</a>
+      <a href="eula.html">许可协议</a>
+    </div>
+    <div class="footer-meta">© <span data-year>2026</span> ARay Studio</div>
+  </footer>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const header = document.getElementById("siteHeader");
+      const syncHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
+      syncHeader();
+      window.addEventListener("scroll", syncHeader, { passive: true });
+
+      const revealItems = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.04, rootMargin: "0px 0px -4% 0px" });
+        revealItems.forEach((item) => revealObserver.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+
+      document.querySelectorAll("[data-preview-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const activeId = tab.dataset.previewTab;
+          document.querySelectorAll("[data-preview-tab]").forEach((item) => {
+            item.setAttribute("aria-selected", String(item === tab));
+          });
+          document.querySelectorAll("[data-preview-panel]").forEach((panel) => {
+            const isActive = panel.dataset.previewPanel === activeId;
+            panel.classList.toggle("is-active", isActive);
+            panel.setAttribute("aria-hidden", String(!isActive));
+          });
+        });
+      });
+
+      const sceneMain = document.getElementById("sceneMain");
+      const sceneName = document.getElementById("sceneName");
+      const sceneButtons = [...document.querySelectorAll("[data-scene-src]")];
+      sceneButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!sceneMain || button.getAttribute("aria-pressed") === "true") return;
+          sceneButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          if (sceneName) sceneName.textContent = button.dataset.sceneName || "";
+          sceneMain.classList.add("is-swapping");
+          const nextSource = button.dataset.sceneSrc;
+          const preload = new Image();
+          preload.onload = () => {
+            if (!nextSource) return;
+            sceneMain.src = nextSource;
+            sceneMain.alt = `ARay Studio 内置摄像头背景：${button.dataset.sceneName || ""}`;
+            requestAnimationFrame(() => sceneMain.classList.remove("is-swapping"));
+          };
+          preload.onerror = () => sceneMain.classList.remove("is-swapping");
+          preload.src = nextSource;
+        });
+      });
+
+      const wave = document.getElementById("captionWave");
+      if (wave) {
+        const heights = [18, 30, 46, 26, 62, 38, 24, 52, 74, 40, 28, 58, 82, 48, 31, 67, 42, 22, 55, 76, 36, 25, 47, 64, 29, 54, 70, 43, 33, 60, 39, 20];
+        heights.forEach((height, index) => {
+          const bar = document.createElement("i");
+          bar.style.height = `${height}%`;
+          if (!reduceMotion) {
+            bar.style.animation = `wavePulse ${1.7 + (index % 5) * 0.18}s ease-in-out ${index * -0.08}s infinite alternate`;
+          }
+          wave.appendChild(bar);
+        });
+        const style = document.createElement("style");
+        style.textContent = "@keyframes wavePulse { from { transform: scaleY(.58); opacity: .45; } to { transform: scaleY(1); opacity: .88; } }";
+        document.head.appendChild(style);
+      }
+
+      document.querySelectorAll(".glow-target, .bento-card").forEach((target) => {
+        target.addEventListener("pointermove", (event) => {
+          const rect = target.getBoundingClientRect();
+          target.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+          target.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        }, { passive: true });
+      });
+
+      document.querySelectorAll("[data-year]").forEach((node) => {
+        node.textContent = String(new Date().getFullYear());
+      });
+    })();
+
+    (() => {
+      const stage = document.getElementById("particleStage");
+      const canvas = document.getElementById("logoParticles");
+      const sourceImage = stage?.querySelector(".logo-fallback");
+      if (!stage || !canvas || !sourceImage) return;
+      const context = canvas.getContext("2d");
+      if (!context) return;
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const pointer = { x: 0, y: 0, active: false };
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let particles = [];
+      let dust = [];
+      let isVisible = true;
+      let animationFrame = 0;
+      let started = false;
+
+      const palettes = {
+        mark: "rgba(247, 243, 236, 0.84)",
+        markSoft: "rgba(247, 243, 236, 0.055)",
+        spark: "rgba(230, 126, 85, 0.88)",
+        sparkSoft: "rgba(218, 122, 82, 0.07)",
+        dot: "rgba(241, 183, 154, 0.88)"
+      };
+
+      const colorForPoint = (x, y) => {
+        if (y > 0.665 && x > 0.245 && x < 0.73) return "spark";
+        if (y < 0.24 && x > 0.7) return "dot";
+        return "mark";
+      };
+
+      const buildParticles = () => {
+        if (!sourceImage.naturalWidth || !sourceImage.naturalHeight) return false;
+        const sampleSize = 420;
+        const sampler = document.createElement("canvas");
+        sampler.width = sampleSize;
+        sampler.height = sampleSize;
+        const samplerContext = sampler.getContext("2d", { willReadFrequently: true });
+        if (!samplerContext) return false;
+        samplerContext.clearRect(0, 0, sampleSize, sampleSize);
+        samplerContext.drawImage(sourceImage, 0, 0, sampleSize, sampleSize);
+        let data;
+        try {
+          data = samplerContext.getImageData(0, 0, sampleSize, sampleSize).data;
+        } catch {
+          return false;
+        }
+
+        const points = [];
+        let minX = sampleSize;
+        let minY = sampleSize;
+        let maxX = 0;
+        let maxY = 0;
+        const stride = 2;
+        for (let y = 0; y < sampleSize; y += stride) {
+          for (let x = 0; x < sampleSize; x += stride) {
+            const alpha = data[(y * sampleSize + x) * 4 + 3];
+            if (alpha < 84) continue;
+            points.push({ x, y });
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+        if (points.length < 100) return false;
+
+        const maxCount = width < 520 ? 1900 : 2700;
+        if (points.length > maxCount) {
+          for (let index = points.length - 1; index > 0; index -= 1) {
+            const swapIndex = Math.floor(Math.random() * (index + 1));
+            [points[index], points[swapIndex]] = [points[swapIndex], points[index]];
+          }
+          points.length = maxCount;
+        }
+
+        const boxWidth = Math.max(1, maxX - minX);
+        const boxHeight = Math.max(1, maxY - minY);
+        particles = points.map((point) => {
+          const nx = (point.x - minX) / boxWidth;
+          const ny = (point.y - minY) / boxHeight;
+          const tone = colorForPoint(nx, ny);
+          return {
+            nx,
+            ny,
+            tx: 0,
+            ty: 0,
+            x: 0,
+            y: 0,
+            vx: 0,
+            vy: 0,
+            tone,
+            r: 0.62 + Math.random() * 1.15,
+            phase: Math.random() * Math.PI * 2,
+            frequency: 0.24 + Math.random() * 0.55,
+            depth: 0.56 + Math.random() * 0.5,
+            driftX: (Math.random() - 0.5) * 2.6,
+            driftY: (Math.random() - 0.5) * 2.6,
+            placed: false
+          };
+        });
+        return true;
+      };
+
+      const sizeCanvas = () => {
+        const rect = stage.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const cx = width / 2;
+        const cy = height / 2;
+        const logoSize = Math.min(width, height) * 0.72;
+        particles.forEach((particle) => {
+          particle.tx = cx + (particle.nx - 0.5) * logoSize + particle.driftX;
+          particle.ty = cy + (particle.ny - 0.5) * logoSize + particle.driftY;
+          if (!particle.placed) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = logoSize * (0.13 + Math.random() * 0.52);
+            particle.x = cx + Math.cos(angle) * radius;
+            particle.y = cy + Math.sin(angle) * radius * 0.92;
+            particle.placed = true;
+          }
+          if (reduceMotion) {
+            particle.x = particle.tx;
+            particle.y = particle.ty;
+          }
+        });
+        if (!dust.length) {
+          dust = Array.from({ length: 46 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.12,
+            vy: (Math.random() - 0.5) * 0.12,
+            r: Math.random() * 0.85 + 0.25,
+            alpha: 0.04 + Math.random() * 0.13
+          }));
+        }
+        canvas.style.opacity = "1";
+      };
+
+      const drawParticleGroup = (tone, color, scale = 1) => {
+        context.fillStyle = color;
+        context.beginPath();
+        for (const particle of particles) {
+          if (particle.tone !== tone) continue;
+          const radius = particle.r * scale;
+          context.moveTo(particle.x + radius, particle.y);
+          context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
+        }
+        context.fill();
+      };
+
+      const draw = (time) => {
+        const seconds = time * 0.001;
+        context.clearRect(0, 0, width, height);
+        context.globalCompositeOperation = "lighter";
+
+        for (const mote of dust) {
+          mote.x += mote.vx;
+          mote.y += mote.vy;
+          if (mote.x < 0) mote.x = width;
+          if (mote.x > width) mote.x = 0;
+          if (mote.y < 0) mote.y = height;
+          if (mote.y > height) mote.y = 0;
+          context.fillStyle = `rgba(245, 240, 232, ${mote.alpha})`;
+          context.beginPath();
+          context.arc(mote.x, mote.y, mote.r, 0, Math.PI * 2);
+          context.fill();
+        }
+
+        for (const particle of particles) {
+          const targetX = particle.tx + Math.sin(seconds * particle.frequency + particle.phase) * 1.15;
+          const targetY = particle.ty + Math.cos(seconds * particle.frequency * 0.86 + particle.phase) * 1.15;
+          particle.vx += (targetX - particle.x) * 0.022 * particle.depth;
+          particle.vy += (targetY - particle.y) * 0.022 * particle.depth;
+
+          if (pointer.active) {
+            const dx = particle.x - pointer.x;
+            const dy = particle.y - pointer.y;
+            const distanceSquared = dx * dx + dy * dy;
+            const radius = 105;
+            if (distanceSquared < radius * radius && distanceSquared > 0.1) {
+              const distance = Math.sqrt(distanceSquared);
+              const force = (1 - distance / radius) ** 2 * 2.2;
+              particle.vx += (dx / distance) * force;
+              particle.vy += (dy / distance) * force;
+            }
+          }
+
+          particle.vx *= 0.865;
+          particle.vy *= 0.865;
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+        }
+
+        if (width > 500) {
+          drawParticleGroup("mark", palettes.markSoft, 2.4);
+          drawParticleGroup("spark", palettes.sparkSoft, 2.7);
+        }
+
+        drawParticleGroup("mark", palettes.mark);
+        drawParticleGroup("dot", palettes.dot, 1.05);
+        drawParticleGroup("spark", palettes.spark, 1.08);
+      };
+
+      const animate = (time) => {
+        animationFrame = 0;
+        if (!isVisible || document.hidden || reduceMotion) return;
+        draw(time);
+        animationFrame = requestAnimationFrame(animate);
+      };
+
+      const start = () => {
+        if (reduceMotion) {
+          draw(0);
+          return;
+        }
+        if (!animationFrame) animationFrame = requestAnimationFrame(animate);
+      };
+
+      const initialize = () => {
+        if (started) return;
+        if (!buildParticles()) return;
+        started = true;
+        sizeCanvas();
+        stage.classList.add("is-ready");
+        start();
+      };
+
+      if (sourceImage.complete && sourceImage.naturalWidth) {
+        initialize();
+      } else {
+        sourceImage.addEventListener("load", initialize, { once: true });
+      }
+
+      stage.addEventListener("pointermove", (event) => {
+        const rect = stage.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.active = true;
+      }, { passive: true });
+      stage.addEventListener("pointerleave", () => {
+        pointer.active = false;
+      });
+
+      const resizeObserver = new ResizeObserver(() => {
+        if (!started) return;
+        sizeCanvas();
+        if (reduceMotion) draw(0);
+      });
+      resizeObserver.observe(stage);
+
+      if ("IntersectionObserver" in window) {
+        const visibilityObserver = new IntersectionObserver((entries) => {
+          isVisible = entries.some((entry) => entry.isIntersecting);
+          if (isVisible) start();
+        }, { rootMargin: "80px" });
+        visibilityObserver.observe(stage);
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) start();
+      });
+    })();
+  </script>
+</body>
+</html>

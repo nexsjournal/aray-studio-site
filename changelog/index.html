@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>版本更新 — ARay Studio</title>
+  <meta name="description" content="查看 ARay Studio 正式版更新记录，当前正式版为 v0.4.1。">
+  <meta name="theme-color" content="#0c0b09">
+  <link rel="canonical" href="https://araystudio.cc/changelog/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="版本更新 — ARay Studio">
+  <meta property="og:description" content="ARay Studio 正式版更新记录。">
+  <meta property="og:url" content="https://araystudio.cc/changelog/">
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../" aria-label="ARay Studio 首页">
+        <img src="../images/logo-mark.svg" alt="" width="25" height="25">
+        <span>ARay Studio</span>
+      </a>
+      <nav class="page-nav" aria-label="主导航">
+        <a href="../#features">功能</a>
+        <a href="../docs/">使用文档</a>
+        <a href="./" aria-current="page">版本更新</a>
+        <a href="../#mcp">MCP</a>
+        <a href="../#download">下载</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../">ARay Studio</a>
+        <span>/</span>
+        <span>版本更新</span>
+      </nav>
+      <div class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> Changelog / Official releases</div>
+      <h1>每一次更新，<br>都有迹可循。</h1>
+      <p>这里只记录 ARay Studio 正式版的更新。当前正式版是 v0.4.1，每个正式版本都会保留独立链接，方便直接分享。</p>
+      <div class="hero-meta">
+        <span>2 个正式版</span>
+        <span>2026-12-17</span>
+        <span>最新正式版 v0.4.1</span>
+      </div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="sidebar" aria-label="版本索引">
+        <p class="sidebar-title">Version index</p>
+        <nav class="version-index">
+          <a href="#v0.4.1" aria-current="true"><span>v0.4.1</span><time>12-17</time></a>
+          <a href="#v0.4.0"><span>v0.4.0</span><time>12-17</time></a>
+        </nav>
+        <p class="sidebar-note">第一次使用？<br><a href="../docs/">查看使用文档 →</a></p>
+      </aside>
+
+      <article class="article">
+        <div class="release-list">
+          <article class="release-entry is-latest" id="v0.4.1">
+            <div class="release-meta">
+              <span class="version-pill">v0.4.1</span>
+              <time datetime="2026-12-17">2026-12-17</time>
+              <span class="version-pill">最新正式版</span>
+            </div>
+            <h2>AI 精剪与新侧栏导航</h2>
+            <p>这一版补齐口播清理的方案确认流程，并重新整理了编辑器右侧的功能入口。</p>
+            <ul>
+              <li>新增“AI 精剪”面板，可设置停顿阈值、保留气口，并查看口水词的检出、拟清理与拟保留次数。</li>
+              <li>清理方案先生成再确认，支持候选定位和不修改工程的清理后预演；应用前检查工程版本，应用后可单步撤销。</li>
+              <li>编辑器右侧新增常驻一级导航，默认显示图标和名称，可折叠为纯图标，悬停时显示胶囊文字提示。</li>
+              <li>收窄侧栏宽度与左右留白，统一为检查器面板底色。</li>
+              <li>“设置 → 关于”新增软件许可和开源组件入口。</li>
+              <li>官网新增首页 MCP 展示，并整理正式版更新记录与使用文档。</li>
+            </ul>
+          </article>
+
+          <article class="release-entry" id="v0.4.0">
+            <div class="release-meta">
+              <span class="version-pill">v0.4.0</span>
+              <time datetime="2026-12-17">2026-12-17</time>
+            </div>
+            <h2>首个正式版</h2>
+            <p>ARay Studio v0.4.0 是首个正式版本，重点升级录制时的出镜画面、AI 剪辑能力与官网体验。</p>
+            <ul>
+              <li>新增实时人像背景替换与自动色调匹配，支持模糊、纯色、本地图片和六套内置场景。</li>
+              <li>美颜、美白、瘦脸与人脸跟踪进一步平滑，支持悬浮、并列、屏幕 2/3 + 人物 1/3 和右下卡片等布局。</li>
+              <li>AI 助手支持接入 Codex、Claude Code、Antigravity CLI 与 OpenAI 兼容 API，可完成口播智能剪辑、双语字幕、HTML 动效和声音生成。</li>
+              <li>AI 包装可读取定剪口播与项目素材，自动补充说明层、关键词动效、重点高亮、运镜、配乐和音效。</li>
+              <li>完善屏幕录制、多轨剪辑、自动跟随缩放、3D 运镜、跨切点光标过渡与项目素材管理。</li>
+              <li>官网上线至 <a href="https://araystudio.cc/">araystudio.cc</a>，正式版本改由公开 Releases 提供下载与 Sparkle 更新。</li>
+            </ul>
+          </article>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="../"><img src="../images/logo-mark.svg" alt="" width="17" height="17">ARay Studio</a>
+    <div class="footer-links">
+      <a href="../docs/">使用文档</a>
+      <a href="../#mcp">MCP</a>
+      <a href="https://github.com/nexsjournal/aray-studio-site/releases/latest" target="_blank" rel="noopener">Releases</a>
+    </div>
+    <div class="footer-meta">© <span data-year>2026</span> ARay Studio</div>
+  </footer>
+
+  <script src="../guide.js" defer></script>
+</body>
+</html>
