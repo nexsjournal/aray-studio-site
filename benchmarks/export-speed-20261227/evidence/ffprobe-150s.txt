@@ -1,0 +1,8 @@
+format=duration=150.000000
+format=size=961519504
+format=bit_rate=51281040
+video: codec_name=h264, width=4096, height=2304, r_frame_rate=60/1, bit_rate=51124148
+audio: codec_name=aac, sample_rate=48000, channels=2, bit_rate=148166
+frames=9000
+mean_volume=-26.6 dB
+max_volume=-7.1 dB

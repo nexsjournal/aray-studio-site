@@ -1,0 +1,7 @@
+round2 final vs round1 final (same project/range/settings, 0-20s, 1920x1080@30):
+SSIM All=0.998319
+PSNR average=48.69 dB, min=42.92 dB
+
+round2 final vs original pre-fix baseline (same project/range/settings):
+SSIM All=0.997347
+PSNR average=45.93 dB, min=40.08 dB

@@ -1,0 +1,3 @@
+round1 final vs round2 final (same project/range/settings, 0-5s, 4096x2304@60):
+SSIM All=0.998184
+PSNR average=53.75 dB, min=49.17 dB

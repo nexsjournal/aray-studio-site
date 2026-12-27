@@ -1,0 +1,2 @@
+MASK_QUALITY accurate-vs-balanced1280: mae=0.0021 over10=0.76% iou=0.9960 | mae=0.0022 over10=0.78% iou=0.9957 | mae=0.0026 over10=0.83% iou=0.9942 | mae=0.0025 over10=0.81% iou=0.9948 | mae=0.0020 over10=0.74% iou=0.9962
+MASK_QUALITY accurate-vs-balanced640: mae=0.0021 over10=0.76% iou=0.9960 | mae=0.0022 over10=0.78% iou=0.9957 | mae=0.0026 over10=0.83% iou=0.9942 | mae=0.0025 over10=0.81% iou=0.9948 | mae=0.0020 over10=0.74% iou=0.9962
