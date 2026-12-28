@@ -1,0 +1,178 @@
+Building for debugging...
+Build complete! (0.30秒)
+Test Suite 'All tests' started at 2026-12-26 01:07:44.238.
+Test Suite 'DogSCAppTests.xctest' started at 2026-12-26 01:07:44.238.
+Test Suite 'AppIdentityContractTests' started at 2026-12-26 01:07:44.238.
+Test Case '-[DogSCAppTests.AppIdentityContractTests testBundleIdentityContract]' started.
+Test Case '-[DogSCAppTests.AppIdentityContractTests testBundleIdentityContract]' passed (0.002 seconds).
+Test Case '-[DogSCAppTests.AppIdentityContractTests testExecutableProductAndBuildScriptsContract]' started.
+Test Case '-[DogSCAppTests.AppIdentityContractTests testExecutableProductAndBuildScriptsContract]' passed (0.002 seconds).
+Test Case '-[DogSCAppTests.AppIdentityContractTests testUserVisibleStringsStayBranded]' started.
+Test Case '-[DogSCAppTests.AppIdentityContractTests testUserVisibleStringsStayBranded]' passed (0.065 seconds).
+Test Suite 'AppIdentityContractTests' passed at 2026-12-26 01:07:44.307.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.068 (0.068) seconds
+Test Suite 'CameraBackgroundMaskSequenceTests' started at 2026-12-26 01:07:44.307.
+Test Case '-[DogSCAppTests.CameraBackgroundMaskSequenceTests testPrefetchHitAndRepeatedFrameReuse]' started.
+Test Case '-[DogSCAppTests.CameraBackgroundMaskSequenceTests testPrefetchHitAndRepeatedFrameReuse]' passed (0.007 seconds).
+Test Case '-[DogSCAppTests.CameraBackgroundMaskSequenceTests testPrefetchKeepsOnlyNewestPendingAndDropsOldGeneration]' started.
+Test Case '-[DogSCAppTests.CameraBackgroundMaskSequenceTests testPrefetchKeepsOnlyNewestPendingAndDropsOldGeneration]' passed (0.007 seconds).
+Test Suite 'CameraBackgroundMaskSequenceTests' passed at 2026-12-26 01:07:44.321.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.014 (0.014) seconds
+Test Suite 'CameraBackgroundRendererTests' started at 2026-12-26 01:07:44.321.
+Test Case '-[DogSCAppTests.CameraBackgroundRendererTests testRimOffAvoidsWhiteFringeComparedWithLegacyBlend]' started.
+Test Case '-[DogSCAppTests.CameraBackgroundRendererTests testRimOffAvoidsWhiteFringeComparedWithLegacyBlend]' passed (0.065 seconds).
+Test Case '-[DogSCAppTests.CameraBackgroundRendererTests testRimTiersProduceIncreasingVisibleWhiteWidth]' started.
+Test Case '-[DogSCAppTests.CameraBackgroundRendererTests testRimTiersProduceIncreasingVisibleWhiteWidth]' passed (0.044 seconds).
+Test Case '-[DogSCAppTests.CameraBackgroundRendererTests testRimTierUsesSameRelativeWidthAtPreviewAndExportSizes]' started.
+Test Case '-[DogSCAppTests.CameraBackgroundRendererTests testRimTierUsesSameRelativeWidthAtPreviewAndExportSizes]' passed (0.000 seconds).
+Test Suite 'CameraBackgroundRendererTests' passed at 2026-12-26 01:07:44.431.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.110 (0.110) seconds
+Test Suite 'CameraBackgroundSettingsTests' started at 2026-12-26 01:07:44.431.
+Test Case '-[DogSCAppTests.CameraBackgroundSettingsTests testRimDefaultsOffAndLegacyDecodeKeepsCompatibility]' started.
+Test Case '-[DogSCAppTests.CameraBackgroundSettingsTests testRimDefaultsOffAndLegacyDecodeKeepsCompatibility]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.CameraBackgroundSettingsTests testRimTiersAreStrictlyIncreasing]' started.
+Test Case '-[DogSCAppTests.CameraBackgroundSettingsTests testRimTiersAreStrictlyIncreasing]' passed (0.000 seconds).
+Test Suite 'CameraBackgroundSettingsTests' passed at 2026-12-26 01:07:44.431.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'CameraExportFrameTests' started at 2026-12-26 01:07:44.431.
+Test Case '-[DogSCAppTests.CameraExportFrameTests testExportScaleCompositorRimTiersAndOptionalSnapshots]' started.
+Test Case '-[DogSCAppTests.CameraExportFrameTests testExportScaleCompositorRimTiersAndOptionalSnapshots]' passed (0.977 seconds).
+Test Suite 'CameraExportFrameTests' passed at 2026-12-26 01:07:45.409.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.977 (0.977) seconds
+Test Suite 'EditorUniformLayoutTests' started at 2026-12-26 01:07:45.409.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testMixedValuesAndUnsupportedSchemasAreDisabledWithReasons]' started.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testMixedValuesAndUnsupportedSchemasAreDisabledWithReasons]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testMockupCornerUsesExistingContentRadiusSchema]' started.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testMockupCornerUsesExistingContentRadiusSchema]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testOverlayRowsMapMosaicZoomVideoAndSubtitleSchemas]' started.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testOverlayRowsMapMosaicZoomVideoAndSubtitleSchemas]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testOverlayUnifiedLayoutUsesConcreteVisualLayerAndMixedSchemas]' started.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testOverlayUnifiedLayoutUsesConcreteVisualLayerAndMixedSchemas]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testOverlayUniformLayoutCommitIsOneUndoStep]' started.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testOverlayUniformLayoutCommitIsOneUndoStep]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testPrimaryAndCameraEditsPreserveOtherFieldsAndDoNotLeakAcrossRows]' started.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testPrimaryAndCameraEditsPreserveOtherFieldsAndDoNotLeakAcrossRows]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testSelectionScopeUsesConcreteTrackRowsAndExpandsAllRowTargets]' started.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testSelectionScopeUsesConcreteTrackRowsAndExpandsAllRowTargets]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testUniformCameraLayoutFlowsIntoSharedFrameScene]' started.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testUniformCameraLayoutFlowsIntoSharedFrameScene]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testUniformLayoutCommitIsOneUndoStepAndKeepsSelection]' started.
+Test Case '-[DogSCAppTests.EditorUniformLayoutTests testUniformLayoutCommitIsOneUndoStepAndKeepsSelection]' passed (0.000 seconds).
+Test Suite 'EditorUniformLayoutTests' passed at 2026-12-26 01:07:45.413.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'HTMLMotionResourceBoundaryTests' started at 2026-12-26 01:07:45.413.
+Test Case '-[DogSCAppTests.HTMLMotionResourceBoundaryTests testPreviewMotionFramesPathSwitchAndResetRetireWebContent]' started.
+Test Case '-[DogSCAppTests.HTMLMotionResourceBoundaryTests testPreviewMotionFramesPathSwitchAndResetRetireWebContent]' passed (0.454 seconds).
+Test Case '-[DogSCAppTests.HTMLMotionResourceBoundaryTests testPreviewPathSwitchRetiresOldWebContent]' started.
+Test Case '-[DogSCAppTests.HTMLMotionResourceBoundaryTests testPreviewPathSwitchRetiresOldWebContent]' passed (0.347 seconds).
+Test Case '-[DogSCAppTests.HTMLMotionResourceBoundaryTests testRendererCacheBoundsPagesAndWebContentPIDs]' started.
+Test Case '-[DogSCAppTests.HTMLMotionResourceBoundaryTests testRendererCacheBoundsPagesAndWebContentPIDs]' passed (1.583 seconds).
+Test Case '-[DogSCAppTests.HTMLMotionResourceBoundaryTests testRendererRecoversAfterWebContentProcessTermination]' started.
+Test Case '-[DogSCAppTests.HTMLMotionResourceBoundaryTests testRendererRecoversAfterWebContentProcessTermination]' passed (0.223 seconds).
+Test Suite 'HTMLMotionResourceBoundaryTests' passed at 2026-12-26 01:07:48.020.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 2.606 (2.607) seconds
+Test Suite 'LiveCameraBackgroundMaskStoreTests' started at 2026-12-26 01:07:48.020.
+Test Case '-[DogSCAppTests.LiveCameraBackgroundMaskStoreTests testResetDiscardsMaskComputedForOldGeneration]' started.
+Test Case '-[DogSCAppTests.LiveCameraBackgroundMaskStoreTests testResetDiscardsMaskComputedForOldGeneration]' passed (0.057 seconds).
+Test Case '-[DogSCAppTests.LiveCameraBackgroundMaskStoreTests testSingleInFlightLatestPendingAndMaskAge]' started.
+Test Case '-[DogSCAppTests.LiveCameraBackgroundMaskStoreTests testSingleInFlightLatestPendingAndMaskAge]' passed (0.006 seconds).
+Test Suite 'LiveCameraBackgroundMaskStoreTests' passed at 2026-12-26 01:07:48.083.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.063 (0.063) seconds
+Test Suite 'RealProjectCleanupAcceptanceTests' started at 2026-12-26 01:07:48.083.
+Test Case '-[DogSCAppTests.RealProjectCleanupAcceptanceTests testCleanupModelToggleApplyUndo]' started.
+/Users/lex/orca/workspaces/nexsjournal-dogray-p13-zoom-v2/dogsc/Tests/DogSCAppTests/RealProjectCleanupAcceptanceTests.swift:14: -[DogSCAppTests.RealProjectCleanupAcceptanceTests testCleanupModelToggleApplyUndo] : Test skipped - Set DOGSC_ACCEPT_PROJECT to a copy of the real recording project to run this acceptance test.
+Test Case '-[DogSCAppTests.RealProjectCleanupAcceptanceTests testCleanupModelToggleApplyUndo]' skipped (0.001 seconds).
+Test Case '-[DogSCAppTests.RealProjectCleanupAcceptanceTests testRealProjectPlanPreviewApplyUndo]' started.
+/Users/lex/orca/workspaces/nexsjournal-dogray-p13-zoom-v2/dogsc/Tests/DogSCAppTests/RealProjectCleanupAcceptanceTests.swift:14: -[DogSCAppTests.RealProjectCleanupAcceptanceTests testRealProjectPlanPreviewApplyUndo] : Test skipped - Set DOGSC_ACCEPT_PROJECT to a copy of the real recording project to run this acceptance test.
+Test Case '-[DogSCAppTests.RealProjectCleanupAcceptanceTests testRealProjectPlanPreviewApplyUndo]' skipped (0.000 seconds).
+Test Suite 'RealProjectCleanupAcceptanceTests' passed at 2026-12-26 01:07:48.084.
+	 Executed 2 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'RealRecordingAcceptanceTests' started at 2026-12-26 01:07:48.084.
+Test Case '-[DogSCAppTests.RealRecordingAcceptanceTests testRealRecordingPlannerReport]' started.
+/Users/lex/orca/workspaces/nexsjournal-dogray-p13-zoom-v2/dogsc/Tests/DogSCAppTests/RealRecordingAcceptanceTests.swift:13: -[DogSCAppTests.RealRecordingAcceptanceTests testRealRecordingPlannerReport] : Test skipped - Set DOGSC_ACCEPT_AUDIO to the real recording microphone track to run this acceptance test.
+Test Case '-[DogSCAppTests.RealRecordingAcceptanceTests testRealRecordingPlannerReport]' skipped (0.000 seconds).
+Test Suite 'RealRecordingAcceptanceTests' passed at 2026-12-26 01:07:48.085.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'SpeechCleanupRepetitionRegressionTests' started at 2026-12-26 01:07:48.085.
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testAdjacentCompleteRetakeOfLongPhraseIsAutoSelected]' started.
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testAdjacentCompleteRetakeOfLongPhraseIsAutoSelected]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testDeliberateImmediateEchoIsNotOffered]' started.
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testDeliberateImmediateEchoIsNotOffered]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testFourCleanupClassesFromOneAnalysis]' started.
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testFourCleanupClassesFromOneAnalysis]' passed (0.010 seconds).
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testRepeatBeyondSixtySecondWindowIsNotOffered]' started.
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testRepeatBeyondSixtySecondWindowIsNotOffered]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testShortAdjacentRetakeNeedsConfirmation]' started.
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testShortAdjacentRetakeNeedsConfirmation]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testWelcomeRepeatedAcrossThirtyToSixtySecondWindow]' started.
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testWelcomeRepeatedAcrossThirtyToSixtySecondWindow]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testWelcomeTwiceAcrossWindowIsReview]' started.
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testWelcomeTwiceAcrossWindowIsReview]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testWhatFeatureIntroducedRepeatedAcrossWindow]' started.
+Test Case '-[DogSCAppTests.SpeechCleanupRepetitionRegressionTests testWhatFeatureIntroducedRepeatedAcrossWindow]' passed (0.000 seconds).
+Test Suite 'SpeechCleanupRepetitionRegressionTests' passed at 2026-12-26 01:07:48.097.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.012 (0.012) seconds
+Test Suite 'TimelineSourceRestoreTests' started at 2026-12-26 01:07:48.097.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testAlreadyFullSegmentIsNoOp]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testAlreadyFullSegmentIsNoOp]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testDisplaySegmentsPreviewMatchesRestoredRippleDuringHeadExtension]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testDisplaySegmentsPreviewMatchesRestoredRippleDuringHeadExtension]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testDocumentGeometryKeepsSourceRoomsWithoutMovingTimeZero]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testDocumentGeometryKeepsSourceRoomsWithoutMovingTimeZero]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testMaximumZoomReachesFrameInspectionResolution]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testMaximumZoomReachesFrameInspectionResolution]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testMinimumAndOpeningGeometryAnchorTimeZeroAtLeadingEdge]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testMinimumAndOpeningGeometryAnchorTimeZeroAtLeadingEdge]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testMinimumZoomUsesAbsoluteFiveMinuteVisibleSpan]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testMinimumZoomUsesAbsoluteFiveMinuteVisibleSpan]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testOpeningZoomLeavesShortProjectsRoomAndFitsLongProjects]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testOpeningZoomLeavesShortProjectsRoomAndFitsLongProjects]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullLengthIsOneUndoStep]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullLengthIsOneUndoStep]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceExtendsTrimmedSegmentAndRipplesFollowingTracks]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceExtendsTrimmedSegmentAndRipplesFollowingTracks]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceMergesContiguousSameSourceNeighbours]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceMergesContiguousSameSourceNeighbours]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceRejectsDiscontinuousOrReversedSameSource]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceRejectsDiscontinuousOrReversedSameSource]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceRejectsIncompatiblePlaybackRateNeighbour]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceRejectsIncompatiblePlaybackRateNeighbour]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceWithRemovedGapRestoresGapAndMerges]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testRestoreFullSourceWithRemovedGapRestoresGapAndMerges]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testSourceSpanIncludesTrimmedHeadAndTail]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testSourceSpanIncludesTrimmedHeadAndTail]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testTimelineSourcesContainNoSourceGhostPresentation]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testTimelineSourcesContainNoSourceGhostPresentation]' passed (0.018 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testWideningViewportKeepsTimeZeroLeftAndAddsWhitespaceOnlyOnRight]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testWideningViewportKeepsTimeZeroLeftAndAddsWhitespaceOnlyOnRight]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testZoomAnchorKeepsPointerTimeWithLeadingSourcePad]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testZoomAnchorKeepsPointerTimeWithLeadingSourcePad]' passed (0.000 seconds).
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testZoomAnchorPolicyKeepsTimeZeroLeftUntilUserScrolls]' started.
+Test Case '-[DogSCAppTests.TimelineSourceRestoreTests testZoomAnchorPolicyKeepsTimeZeroLeftUntilUserScrolls]' passed (0.000 seconds).
+Test Suite 'TimelineSourceRestoreTests' passed at 2026-12-26 01:07:48.119.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.021 (0.022) seconds
+Test Suite 'DogSCAppTests.xctest' passed at 2026-12-26 01:07:48.119.
+	 Executed 55 tests, with 3 tests skipped and 0 failures (0 unexpected) in 3.877 (3.880) seconds
+Test Suite 'All tests' passed at 2026-12-26 01:07:48.119.
+	 Executed 55 tests, with 3 tests skipped and 0 failures (0 unexpected) in 3.877 (3.881) seconds
+MOTION_FRAMES_BEFORE pages=2 pids=[97677]
+MOTION_FRAMES_AFTER pages=2 pids=[97679, 97680] old_survivors=0
+MOTION_FRAMES_RESET buffer_nil=true survivors=0
+PREVIEW_BEFORE pages=2 pids=[97685, 97686]
+PREVIEW_AFTER pages=2 pids=[97690, 97692] old_survivors=0
+PREVIEW_RESET pages=0 survivors=0
+RESOURCE_CACHE step=0 pages=1 page_pids=1 live_webcontent=1 retired_survivors=0
+RESOURCE_CACHE step=1 pages=2 page_pids=2 live_webcontent=2 retired_survivors=0
+RESOURCE_CACHE step=2 pages=3 page_pids=3 live_webcontent=3 retired_survivors=0
+RESOURCE_CACHE step=3 pages=4 page_pids=4 live_webcontent=4 retired_survivors=0
+RESOURCE_CACHE step=4 pages=4 page_pids=4 live_webcontent=4 retired_survivors=0
+RESOURCE_CACHE step=5 pages=4 page_pids=4 live_webcontent=4 retired_survivors=0
+RESOURCE_CACHE step=6 pages=4 page_pids=4 live_webcontent=4 retired_survivors=0
+RESOURCE_CACHE step=7 pages=4 page_pids=4 live_webcontent=4 retired_survivors=0
+RESOURCE_CACHE_SUMMARY max_pages=4 max_live_webcontent=4 total_pids=8 after_close_pages=0 survivors=0
+WEBCONTENT_KILL pid=97784 pages_after_kill=0
+WEBCONTENT_RECOVERED pages=1 pids=[97802]
+􀟈  Test run started.
+􀄵  Testing Library Version: 2503
+􀄵  Target Platform: arm64e-apple-macos14.0
+􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.

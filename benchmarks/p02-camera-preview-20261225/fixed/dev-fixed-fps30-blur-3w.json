@@ -1,0 +1,142 @@
+{
+  "backgroundMode" : "blur",
+  "beautyEnabled" : false,
+  "build" : "dev-6bb419c-p02-fixed",
+  "cameraCapture" : {
+    "appendedFrames" : 900,
+    "elapsed" : 29.9994200000001,
+    "encoderBackpressureDrops" : 0,
+    "finalBytesPerRow" : [
+      1920,
+      1920
+    ],
+    "finalHeight" : 1080,
+    "finalPixelFormat" : 875704438,
+    "finalPlaneCount" : 2,
+    "finalWidth" : 1920,
+    "formatChanges" : 0,
+    "initialBytesPerRow" : [
+      1920,
+      1920
+    ],
+    "initialHeight" : 1080,
+    "initialPixelFormat" : 875704438,
+    "initialPlaneCount" : 2,
+    "initialWidth" : 1920,
+    "invalidSampleDrops" : 0,
+    "maximumFrameInterval" : 0.03438000000096508,
+    "nonMonotonicTimestampDrops" : 0,
+    "normalizedFrames" : 0,
+    "receivedFrames" : 900,
+    "sessionInterruptionCount" : 0,
+    "sessionRuntimeErrorCount" : 0,
+    "systemDiscontinuityDrops" : 0,
+    "systemLateDrops" : 0,
+    "systemOutOfBufferDrops" : 0,
+    "systemUnknownDrops" : 0
+  },
+  "deviceID" : "B42C5C1E-45D7-4E50-840C-8D3000000001",
+  "deviceName" : "“Leo”的相机",
+  "label" : "dev-fixed",
+  "matteAgeMS" : {
+    "count" : 900,
+    "maxMS" : 241.1780420006835,
+    "meanMS" : 118.62588580340041,
+    "p50MS" : 117.01766700025473,
+    "p95MS" : 225.3760420007893
+  },
+  "matteComputeMS" : {
+    "count" : 127,
+    "maxMS" : 242.6629999990837,
+    "meanMS" : 235.75388792908876,
+    "p50MS" : 235.82283299947449,
+    "p95MS" : 240.4392079988611
+  },
+  "measureSeconds" : 30.000289250001515,
+  "notes" : [
+    "presentedFPS uses AVSampleBufferVideoRenderer.totalNumberOfFrames - numberOfDroppedFrames.",
+    "processCPUPercent is getrusage user+sys divided by wall time; 100% = one CPU core.",
+    "activeFormat=1920x1080 formatFPSRanges=3.0-60.0 autoFrameRate=false activeMinDuration=0.03333333333333333 activeMaxDuration=0.03333333333333333",
+    "window content size 720x405"
+  ],
+  "osVersion" : "版本26.6.2（版号25G83）",
+  "pipelineLatencyMS" : {
+    "count" : 900,
+    "maxMS" : 6.491874999483116,
+    "meanMS" : 2.5723095377866736,
+    "p50MS" : 2.5477920007688226,
+    "p95MS" : 3.4740829996735556
+  },
+  "processCPUPercent" : 112.76954252611289,
+  "processedFPS" : 30.000068993485606,
+  "processedFrames" : 900,
+  "processedIntervalMS" : {
+    "count" : 899,
+    "maxMS" : 38.06595799869683,
+    "meanMS" : 33.333256674081184,
+    "p50MS" : 33.34362500027055,
+    "p95MS" : 34.27933399871108
+  },
+  "processorRenderMS" : {
+    "count" : 900,
+    "maxMS" : 6.4678749986342154,
+    "meanMS" : 2.557001031068972,
+    "p50MS" : 2.5322500005131587,
+    "p95MS" : 3.45608299903688
+  },
+  "processorReplacedPendingFrames" : 0,
+  "receivedFPS" : 30.00034267632787,
+  "receivedFrames" : 900,
+  "receivedIntervalMS" : {
+    "count" : 899,
+    "maxMS" : 34.98645900072006,
+    "meanMS" : 33.33295258620702,
+    "p50MS" : 33.33429200029059,
+    "p95MS" : 34.089209000740084
+  },
+  "recordedAtISO8601" : "2026-12-25T12:39:10Z",
+  "recordingDurationSeconds" : 33.016666666666666,
+  "recordingFileFPS" : 29.998485565185547,
+  "requestedFrameRate" : 30,
+  "scenarioID" : "fps30-blur-3w",
+  "schemaVersion" : 1,
+  "sinks" : [
+    {
+      "displayedFramesEnqueued" : 900,
+      "enqueuedFrames" : 900,
+      "presentedFPS" : 29.999921750204894,
+      "rendererDroppedFrames" : 0,
+      "rendererPresentedFrames" : 900,
+      "rendererTotalFrames" : 900,
+      "replacedPendingFrames" : 0,
+      "sinkIndex" : 0,
+      "skippedNotReady" : 0
+    },
+    {
+      "displayedFramesEnqueued" : 900,
+      "enqueuedFrames" : 900,
+      "presentedFPS" : 29.999921750204894,
+      "rendererDroppedFrames" : 0,
+      "rendererPresentedFrames" : 900,
+      "rendererTotalFrames" : 900,
+      "replacedPendingFrames" : 0,
+      "sinkIndex" : 1,
+      "skippedNotReady" : 0
+    },
+    {
+      "displayedFramesEnqueued" : 900,
+      "enqueuedFrames" : 900,
+      "presentedFPS" : 29.999921750204894,
+      "rendererDroppedFrames" : 0,
+      "rendererPresentedFrames" : 900,
+      "rendererTotalFrames" : 900,
+      "replacedPendingFrames" : 0,
+      "sinkIndex" : 2,
+      "skippedNotReady" : 0
+    }
+  ],
+  "sourceHeight" : 1080,
+  "sourceWidth" : 1920,
+  "warmupSeconds" : 3,
+  "windowCount" : 3
+}

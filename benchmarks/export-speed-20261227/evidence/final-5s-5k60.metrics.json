@@ -1,0 +1,85 @@
+{
+  "camera_mask" : {
+    "computed" : 0,
+    "post_avg_ms" : 2.4399229583870339,
+    "prefetch_hits" : 298,
+    "prefetched" : 298,
+    "reused_frames" : 2,
+    "timed_masks" : 298,
+    "vision_avg_ms" : 16.468148490098763
+  },
+  "camera_mask_summary" : "masks prefetched=298 hits=298 computed=0 reused=2 timed=298 vision_avg_ms=16.5 post_avg_ms=2.4",
+  "counters" : {
+    "audio_buffers" : 30,
+    "motion_cache_hits" : 3,
+    "motion_calls" : 152,
+    "motion_prefetch_calls" : 152,
+    "motion_rendered" : 152,
+    "video_frames" : 300
+  },
+  "frame_ms" : {
+    "avg" : 39.539510381736399,
+    "count" : 301,
+    "max" : 363.62729166285135,
+    "p50" : 43.561416678130627,
+    "p95" : 80.470249988138676,
+    "p99" : 85.611291666282341
+  },
+  "frames" : 300,
+  "motion_ms" : {
+    "avg" : 52.699081961787002,
+    "count" : 152,
+    "max" : 363.66379167884588,
+    "p50" : 45.52766666165553,
+    "p95" : 80.586666663293727,
+    "p99" : 84.129124996252358
+  },
+  "motion_stages_s" : {
+    "acquire" : 4.3416628614068031e-05,
+    "page" : 0.2679430417047115,
+    "pixels" : 0.023170250031398609,
+    "prepare" : 0.0083381666336208582,
+    "seek" : 0.098367749989847653,
+    "snapshot" : 7.5928711249580374,
+    "transform" : 0.00021004174777772278
+  },
+  "output_bitrate_mbps" : 53.928235200000003,
+  "output_bytes" : 33705147,
+  "output_path" : "\/tmp\/dogsc-r2-final-5s-5k60.mp4",
+  "stage_share" : {
+    "background_prep" : 0.002506905590449594,
+    "camera_beauty_wait" : 0.0017736021778266301,
+    "camera_matte_wait" : 0.0039337059193595182,
+    "composite_build" : 0.014992233279221015,
+    "decode" : 0.015813648098653869,
+    "encode_append" : 0.0010369723885255587,
+    "gpu_submit" : 0.39331653386915899,
+    "gpu_wait" : 0.64677786075804267,
+    "html_motion" : 0.28742806600986448,
+    "other" : 0,
+    "other_layers" : 5.595289175105296e-05,
+    "scene_eval" : 0.0012389661264164021
+  },
+  "stages_s" : {
+    "audio_encode_append" : 0.0019954166782554239,
+    "audio_prepare" : 0.62579991667007562,
+    "audio_read" : 0.0010401249310234562,
+    "background_prep" : 0.030334083363413811,
+    "camera_beauty_wait" : 0.021460958290845156,
+    "camera_matte_wait" : 0.047598666555131786,
+    "composite_build" : 0.18140916667471174,
+    "decode" : 0.19134845824737567,
+    "encode_append" : 0.012547583362902515,
+    "export_total" : 12.892238666667254,
+    "finish_promote" : 0.00026412500301375985,
+    "gpu_submit" : 4.7592125415685587,
+    "gpu_wait" : 7.826147749874508,
+    "html_motion" : 3.4779398747778032,
+    "other_layers" : 0.00067704172397498041,
+    "pipeline_init" : 0.089001916669076309,
+    "pipeline_run" : 12.100209708325565,
+    "prepare_media" : 0.060111291662906297,
+    "scene_eval" : 0.014991749951150268
+  },
+  "wall_s" : 12.832268375001149
+}
