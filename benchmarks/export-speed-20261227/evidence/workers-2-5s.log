@@ -1,0 +1,6 @@
+2026-12-26 23:41:39.481 ARayStudio[92727:6817662] FBBA: creating VNFaceBBoxAligner from VNFaceDetectorRevision2: VNFaceDetectorRevision2
+export metrics wall_s=11.82 frames=300 avg_frame_ms=36.02 p50_ms=41.04 p95_ms=78.99 p99_ms=84.98 max_ms=343.62 motion_calls=152 motion_avg_ms=50.20 motion_p95_ms=78.90
+export metrics json=/tmp/dogsc-r2-w2-5s.json
+EXPORT_BENCHMARK total_s=11.88 speed=0.42x duration_s=5.00 frames=300 size_mb=32.15 codec=avc1 path=/tmp/dogsc-r2-w2-5s.mp4
+EXPORT_BENCHMARK_STAGES processing=0.83 finishing=11.68 finishing=11.87
+EXPORT_BENCHMARK_PROGRESS 2%@1.3s 14%@2.0s 26%@2.6s 36%@4.6s 46%@6.1s 56%@7.4s 66%@8.7s 76%@10.0s 86%@10.9s 96%@11.4s 100%@11.7s

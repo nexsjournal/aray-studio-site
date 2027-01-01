@@ -1,0 +1,4 @@
+swift test
+Executed 140 tests, with 6 tests skipped and 0 failures.
+HTMLMotion worker/page lifecycle suite passed:
+RESOURCE_CACHE_SUMMARY max_pages=4 max_live_webcontent=4 after_close_pages=0 survivors=0

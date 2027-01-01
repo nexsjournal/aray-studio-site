@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28",
+  "platforms": {
+    "macos": {
+      "name": "macOS",
+      "version": "0.4.3",
+      "status": "available",
+      "requirements": ["macOS 14+", "Apple Silicon"],
+      "downloadUrl": "https://github.com/nexsjournal/aray-studio-site/releases/latest",
+      "downloadLabel": "下载 for macOS",
+      "checksumUrl": "https://github.com/nexsjournal/aray-studio-site/releases/download/v0.4.3/SHA256SUMS.txt",
+      "updateChannel": "应用内自动更新（appcast）保持不变",
+      "notice": "首次打开如有拦截，请在「隐私与安全性」中允许。"
+    },
+    "windows": {
+      "name": "Windows",
+      "version": null,
+      "status": "coming_soon",
+      "requirements": ["Windows 10 22H2+ / Windows 11", "x64"],
+      "downloadUrl": null,
+      "downloadLabel": "下载 for Windows",
+      "checksumUrl": null,
+      "updateChannel": "",
+      "comingSoonNotice": "Windows 版正在验收中，通过后将在此开放下载。",
+      "smartScreenNotice": "Windows 版安装包未签名，运行时可能触发 Microsoft Defender SmartScreen 提示。请确认下载来源为 araystudio.cc；请勿关闭系统安全防护。"
+    }
+  }
+}

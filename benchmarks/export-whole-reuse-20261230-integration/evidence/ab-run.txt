@@ -1,0 +1,22 @@
+Building for debugging...
+[Using on-disk description]
+[1 / 20]
+Build complete! (0.41秒)
+Test Suite 'Selected tests' started at 2026-12-30 05:49:45.862.
+Test Suite 'RecorderCoreTests.xctest' started at 2026-12-30 05:49:45.863.
+Test Suite 'RecorderCoreTests.xctest' passed at 2026-12-30 05:49:45.863.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 05:49:45.863.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-30 05:49:45.917.
+Test Suite 'DogSCAppTests.xctest' started at 2026-12-30 05:49:45.918.
+Test Suite 'PreparedVideoReuseABTests' started at 2026-12-30 05:49:45.918.
+Test Case '-[DogSCAppTests.PreparedVideoReuseABTests testRealFullFilmAB]' started.
+Test Case '-[DogSCAppTests.PreparedVideoReuseABTests testRealFullFilmAB]' passed (206.562 seconds).
+Test Suite 'PreparedVideoReuseABTests' passed at 2026-12-30 05:53:12.480.
+	 Executed 1 test, with 0 failures (0 unexpected) in 206.562 (206.563) seconds
+Test Suite 'DogSCAppTests.xctest' passed at 2026-12-30 05:53:12.480.
+	 Executed 1 test, with 0 failures (0 unexpected) in 206.562 (206.563) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 05:53:12.480.
+	 Executed 1 test, with 0 failures (0 unexpected) in 206.562 (206.564) seconds
+P12_AB_RESULT {"baselineDisabledAfterColdSeconds":62.584264993667603,"baselineDisabledSeconds":79.168986916542053,"coldBytes":311130317,"coldEnabledSeconds":63.725525975227356,"coldFingerprintEvaluations":3,"coldFingerprintSeconds":0.27835297584533691,"coldGate":"miss(stored:true)","coldOverheadVsAverageSeconds":-7.1510999798774719,"coldOverheadVsFasterBaselineSeconds":1.1412609815597534,"coldSHA256":"5f7a5dfb802c2a69995e507925208fe92b65c440eca6edb3cda2f6abbdaedcb6","command":"ARAY_P12_AB_PROJECT=\/tmp\/aray-p12-ab-1798578108\/Simple.abayproj ARAY_P12_AB_DIR=\/tmp\/aray-p12-ab-final2-out swift test --filter PreparedVideoReuseABTests","durationSeconds":60.823333333333331,"fingerprintDigest":"3435644546d2f9d10035a385e73f25ffe043a5fdec2bb7af0ea5f48af5d36820","gitCommit":"4f11d2f68b4d5dc9c9e45763e1f3927786f11f8f","hashesMatch":true,"inputProjectByteCount":177330402,"inputProjectDigest":"d7d6aa7bde193d5602aced0a062a4fa3dc2947967edd239bb459085758528da7","inputProjectFileCount":8,"project":"\/tmp\/aray-p12-ab-1798578108\/Simple.abayproj","sourceTreeClean":true,"sourceTreeStatus":"","storeProbeSeconds":0.16760408878326416,"warmBytes":311130317,"warmFingerprintEvaluations":2,"warmFingerprintSeconds":0.1874690055847168,"warmGate":"hit(cloneFile,311130317)","warmReuseSeconds":0.38334095478057861,"warmSHA256":"5f7a5dfb802c2a69995e507925208fe92b65c440eca6edb3cda2f6abbdaedcb6"}

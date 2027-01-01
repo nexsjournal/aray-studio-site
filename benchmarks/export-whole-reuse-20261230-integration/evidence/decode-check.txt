@@ -1,0 +1,3 @@
+cold-disabled exit=0 stderr_bytes=       0
+cold-enabled exit=0 stderr_bytes=       0
+warm-reuse exit=0 stderr_bytes=       0

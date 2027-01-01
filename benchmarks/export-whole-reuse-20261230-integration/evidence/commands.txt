@@ -1,0 +1,6 @@
+tested_commit=4f11d2f68b4d5dc9c9e45763e1f3927786f11f8f
+source_tree_clean=true
+ab_command=ARAY_P12_AB_PROJECT=/tmp/aray-p12-ab-1798578108/Simple.abayproj ARAY_P12_AB_DIR=/tmp/aray-p12-ab-final2-out swift test --filter PreparedVideoReuseABTests
+targeted_command=swift test --filter 'PreparedVideoReuseIntegrationTests|PreparedVideoVaultTests|PreparedVideoKeyTests|ExportMovieStagingTests'
+full_test_command=swift test
+build_command=swift build

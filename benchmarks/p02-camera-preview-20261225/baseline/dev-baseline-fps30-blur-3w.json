@@ -1,0 +1,141 @@
+{
+  "backgroundMode" : "blur",
+  "beautyEnabled" : false,
+  "build" : "dev-6bb419c-baseline",
+  "cameraCapture" : {
+    "appendedFrames" : 900,
+    "elapsed" : 29.999989999999343,
+    "encoderBackpressureDrops" : 0,
+    "finalBytesPerRow" : [
+      1920,
+      1920
+    ],
+    "finalHeight" : 1080,
+    "finalPixelFormat" : 875704438,
+    "finalPlaneCount" : 2,
+    "finalWidth" : 1920,
+    "formatChanges" : 0,
+    "initialBytesPerRow" : [
+      1920,
+      1920
+    ],
+    "initialHeight" : 1080,
+    "initialPixelFormat" : 875704438,
+    "initialPlaneCount" : 2,
+    "initialWidth" : 1920,
+    "invalidSampleDrops" : 0,
+    "maximumFrameInterval" : 0.034469999999600986,
+    "nonMonotonicTimestampDrops" : 0,
+    "normalizedFrames" : 0,
+    "receivedFrames" : 900,
+    "sessionInterruptionCount" : 0,
+    "sessionRuntimeErrorCount" : 0,
+    "systemDiscontinuityDrops" : 0,
+    "systemLateDrops" : 0,
+    "systemOutOfBufferDrops" : 0,
+    "systemUnknownDrops" : 0
+  },
+  "deviceID" : "B42C5C1E-45D7-4E50-840C-8D3000000001",
+  "deviceName" : "“Leo”的相机",
+  "label" : "dev-baseline",
+  "matteAgeMS" : {
+    "count" : 113,
+    "maxMS" : 0,
+    "meanMS" : 0,
+    "p50MS" : 0,
+    "p95MS" : 0
+  },
+  "matteComputeMS" : {
+    "count" : 226,
+    "maxMS" : 253.17070900018734,
+    "meanMS" : 243.15794279648162,
+    "p50MS" : 243.03266700007953,
+    "p95MS" : 248.63449999975273
+  },
+  "measureSeconds" : 30.00615416599976,
+  "notes" : [
+    "presentedFPS uses AVSampleBufferVideoRenderer.totalNumberOfFrames - numberOfDroppedFrames.",
+    "processCPUPercent is getrusage user+sys divided by wall time; 100% = one CPU core.",
+    "window content size 720x405"
+  ],
+  "osVersion" : "版本26.6.2（版号25G83）",
+  "pipelineLatencyMS" : {
+    "count" : 113,
+    "maxMS" : 270.1202500002182,
+    "meanMS" : 248.89105455755288,
+    "p50MS" : 247.3972079997111,
+    "p95MS" : 261.9939579999482
+  },
+  "processCPUPercent" : 88.81078847696111,
+  "processedFPS" : 3.780621871538023,
+  "processedFrames" : 113,
+  "processedIntervalMS" : {
+    "count" : 112,
+    "maxMS" : 303.6554169993906,
+    "meanMS" : 264.5067488839296,
+    "p50MS" : 264.4750839999688,
+    "p95MS" : 293.53549999996176
+  },
+  "processorRenderMS" : {
+    "count" : 113,
+    "maxMS" : 255.58237499990355,
+    "meanMS" : 245.715724548723,
+    "p50MS" : 245.08474999947794,
+    "p95MS" : 251.97383300019283
+  },
+  "processorReplacedPendingFrames" : 685,
+  "receivedFPS" : 30.000298083829218,
+  "receivedFrames" : 900,
+  "receivedIntervalMS" : {
+    "count" : 899,
+    "maxMS" : 35.32437499961816,
+    "meanMS" : 33.3330021323695,
+    "p50MS" : 33.33112499967683,
+    "p95MS" : 34.07245900052658
+  },
+  "recordedAtISO8601" : "2026-12-25T12:12:18Z",
+  "recordingDurationSeconds" : 33.03333333333333,
+  "recordingFileFPS" : 30,
+  "requestedFrameRate" : 30,
+  "scenarioID" : "fps30-blur-3w",
+  "schemaVersion" : 1,
+  "sinks" : [
+    {
+      "displayedFramesEnqueued" : 113,
+      "enqueuedFrames" : 113,
+      "presentedFPS" : 3.7659185983198595,
+      "rendererDroppedFrames" : 0,
+      "rendererPresentedFrames" : 113,
+      "rendererTotalFrames" : 113,
+      "replacedPendingFrames" : 0,
+      "sinkIndex" : 0,
+      "skippedNotReady" : 0
+    },
+    {
+      "displayedFramesEnqueued" : 113,
+      "enqueuedFrames" : 113,
+      "presentedFPS" : 3.7659185983198595,
+      "rendererDroppedFrames" : 0,
+      "rendererPresentedFrames" : 113,
+      "rendererTotalFrames" : 113,
+      "replacedPendingFrames" : 0,
+      "sinkIndex" : 1,
+      "skippedNotReady" : 0
+    },
+    {
+      "displayedFramesEnqueued" : 113,
+      "enqueuedFrames" : 113,
+      "presentedFPS" : 3.7659185983198595,
+      "rendererDroppedFrames" : 0,
+      "rendererPresentedFrames" : 113,
+      "rendererTotalFrames" : 113,
+      "replacedPendingFrames" : 0,
+      "sinkIndex" : 2,
+      "skippedNotReady" : 0
+    }
+  ],
+  "sourceHeight" : 1080,
+  "sourceWidth" : 1920,
+  "warmupSeconds" : 3,
+  "windowCount" : 3
+}

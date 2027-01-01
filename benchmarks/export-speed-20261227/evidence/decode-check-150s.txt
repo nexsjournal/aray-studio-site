@@ -1,0 +1,2 @@
+ffmpeg -v error -i /tmp/dogsc-r2-final-150s-5k60.mp4 -f null -
+exit 0

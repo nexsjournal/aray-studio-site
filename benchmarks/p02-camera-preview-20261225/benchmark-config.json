@@ -1,0 +1,25 @@
+{
+  "label": "dev-baseline",
+  "outputDirectory": "/tmp/dogray-p02-bench/base-reports",
+  "deviceNameContains": "Leo",
+  "resolutionWidth": 1920,
+  "resolutionHeight": 1080,
+  "windowWidth": 720,
+  "windowHeight": 405,
+  "warmupSeconds": 3,
+  "measureSeconds": 30,
+  "scenarios": [
+    {"id": "fps30-off-1w", "background": "off", "beauty": false, "windows": 1, "frameRate": 30, "record": true},
+    {"id": "fps30-blur-1w", "background": "blur", "beauty": false, "windows": 1, "frameRate": 30, "record": true},
+    {"id": "fps30-image-1w", "background": "image", "beauty": false, "windows": 1, "frameRate": 30, "record": true},
+    {"id": "fps30-off-3w", "background": "off", "beauty": false, "windows": 3, "frameRate": 30, "record": true},
+    {"id": "fps30-blur-3w", "background": "blur", "beauty": false, "windows": 3, "frameRate": 30, "record": true},
+    {"id": "fps30-image-3w", "background": "image", "beauty": false, "windows": 3, "frameRate": 30, "record": true},
+    {"id": "fps60-off-1w", "background": "off", "beauty": false, "windows": 1, "frameRate": 60, "record": true},
+    {"id": "fps60-blur-1w", "background": "blur", "beauty": false, "windows": 1, "frameRate": 60, "record": true},
+    {"id": "fps60-image-1w", "background": "image", "beauty": false, "windows": 1, "frameRate": 60, "record": true},
+    {"id": "fps60-off-3w", "background": "off", "beauty": false, "windows": 3, "frameRate": 60, "record": true},
+    {"id": "fps60-blur-3w", "background": "blur", "beauty": false, "windows": 3, "frameRate": 60, "record": true},
+    {"id": "fps60-image-3w", "background": "image", "beauty": false, "windows": 3, "frameRate": 60, "record": true}
+  ]
+}

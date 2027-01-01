@@ -1,0 +1,73 @@
+{
+  "camera_mask" : {
+    "computed" : 0,
+    "post_avg_ms" : 2.2217335833628384,
+    "prefetch_hits" : 599,
+    "prefetched" : 599,
+    "reused_frames" : 1,
+    "timed_masks" : 599,
+    "vision_avg_ms" : 10.751855245238257
+  },
+  "camera_mask_summary" : "masks prefetched=599 hits=599 computed=0 reused=1 timed=599 vision_avg_ms=10.8 post_avg_ms=2.2",
+  "counters" : {
+    "audio_buffers" : 118,
+    "video_frames" : 600
+  },
+  "frame_ms" : {
+    "avg" : 28.116754090839404,
+    "count" : 601,
+    "max" : 170.69391666154843,
+    "p50" : 27.157458331203088,
+    "p95" : 31.546041660476476,
+    "p99" : 35.328999991179444
+  },
+  "frames" : 600,
+  "motion_ms" : {
+    "avg" : 0,
+    "count" : 0,
+    "max" : 0,
+    "p50" : 0,
+    "p95" : 0,
+    "p99" : 0
+  },
+  "motion_stages_s" : {
+
+  },
+  "output_bitrate_mbps" : 6.6034167999999998,
+  "output_bytes" : 16508542,
+  "output_path" : "\/tmp\/dogsc-bench-20s-nomotion-final.mp4",
+  "stage_share" : {
+    "background_prep" : 0.00093013914186423484,
+    "camera_matte_wait" : 0.0044476020250687528,
+    "composite_build" : 0.3715123580758396,
+    "decode" : 0.027378291274206545,
+    "encode_append" : 0.0010504287503395392,
+    "gpu_submit" : 0.48798415621503249,
+    "gpu_wait" : 0.084745376234050512,
+    "html_motion" : 5.3303226771429645e-05,
+    "other" : 0.01957031635534354,
+    "other_layers" : 5.3416209093479562e-05,
+    "scene_eval" : 0.0022746124923898828
+  },
+  "stages_s" : {
+    "audio_encode_append" : 0.002889374882215634,
+    "audio_prepare" : 0.56010408332804218,
+    "audio_read" : 0.0014052915939828381,
+    "background_prep" : 0.015779125300468877,
+    "camera_matte_wait" : 0.075450291769811884,
+    "composite_build" : 6.3024334585061297,
+    "decode" : 0.46445254165155347,
+    "encode_append" : 0.01781974988989532,
+    "export_total" : 17.688373124998179,
+    "finish_promote" : 0.00061791666666977108,
+    "gpu_submit" : 8.2782917081931373,
+    "gpu_wait" : 1.437642875185702,
+    "html_motion" : 0.0009042499732458964,
+    "other_layers" : 0.00090616663510445505,
+    "pipeline_init" : 0.066776166670024395,
+    "pipeline_run" : 16.964263291665702,
+    "prepare_media" : 0.050434374992619269,
+    "scene_eval" : 0.038587125207413919
+  },
+  "wall_s" : 17.638100249998388
+}

@@ -1,0 +1,4 @@
+== sha256
+1c33e2034b1b1278813259a203446d013101c6193c1ce8d3f68b5cd377038ab8  /tmp/aray-p12-ab-final2-out/cold-disabled.mp4
+5f7a5dfb802c2a69995e507925208fe92b65c440eca6edb3cda2f6abbdaedcb6  /tmp/aray-p12-ab-final2-out/cold-enabled.mp4
+5f7a5dfb802c2a69995e507925208fe92b65c440eca6edb3cda2f6abbdaedcb6  /tmp/aray-p12-ab-final2-out/warm-reuse.mp4

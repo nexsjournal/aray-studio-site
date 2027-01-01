@@ -1,0 +1,185 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 11]
+Build complete! (0.40秒)
+Test Suite 'Selected tests' started at 2026-12-30 05:54:34.165.
+Test Suite 'RecorderCoreTests.xctest' started at 2026-12-30 05:54:34.165.
+Test Suite 'PreparedVideoKeyTests' started at 2026-12-30 05:54:34.165.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testAllExternalAudioVideoAndImageDependenciesAreCollected]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testAllExternalAudioVideoAndImageDependenciesAreCollected]' passed (0.027 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testAnyHTMLOrScriptedProjectIsIneligibleWithoutReadingContent]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testAnyHTMLOrScriptedProjectIsIneligibleWithoutReadingContent]' passed (0.013 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testBundledFontGlyphCoverageUsesCoreText]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testBundledFontGlyphCoverageUsesCoreText]' passed (0.000 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testCanvasCameraAndOpeningChangeKey]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testCanvasCameraAndOpeningChangeKey]' passed (0.054 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testDictionaryInsertionOrderDoesNotChangeKey]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testDictionaryInsertionOrderDoesNotChangeKey]' passed (0.005 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testEveryRecordingSourceFileVersionChangesKey]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testEveryRecordingSourceFileVersionChangesKey]' passed (0.016 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testExportSettingsLoudnessAndOutputRangeChangeKey]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testExportSettingsLoudnessAndOutputRangeChangeKey]' passed (0.028 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testFileContentHashDetectsSameSizeRewriteAndSupportsCancellationAndTimeout]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testFileContentHashDetectsSameSizeRewriteAndSupportsCancellationAndTimeout]' passed (0.015 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testFontRendererEnvironmentAndBundleResourcesAffectResult]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testFontRendererEnvironmentAndBundleResourcesAffectResult]' passed (0.015 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testHTMLMotionClipsAndLibraryAssetsAreIneligible]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testHTMLMotionClipsAndLibraryAssetsAreIneligible]' passed (0.001 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testMissingRemoteAndUnsupportedVersionAreIneligible]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testMissingRemoteAndUnsupportedVersionAreIneligible]' passed (0.004 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testMixRetimedRolesAndPrimaryAudioOverridesChangeKey]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testMixRetimedRolesAndPrimaryAudioOverridesChangeKey]' passed (0.043 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testMotionFontEditsRemainIneligibleWithHTMLMotions]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testMotionFontEditsRemainIneligibleWithHTMLMotions]' passed (0.001 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testNonRenderMetadataDoesNotChangeKey]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testNonRenderMetadataDoesNotChangeKey]' passed (0.006 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testOnlyExplicitCoveredStaticFontsAreEligible]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testOnlyExplicitCoveredStaticFontsAreEligible]' passed (0.019 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testPreparedVideoKeyRejectsAnyNonCanonicalDigestInInitAndDecode]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testPreparedVideoKeyRejectsAnyNonCanonicalDigestInInitAndDecode]' passed (0.000 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testProductionFontVersioningAcceptsExplicitStaticFonts]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testProductionFontVersioningAcceptsExplicitStaticFonts]' passed (0.147 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testProductionSystemFontVersioningReadsDefaultAndExplicitFaces]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testProductionSystemFontVersioningReadsDefaultAndExplicitFaces]' passed (0.232 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testRealARaySnapshotKeepsStatefulProjectsIneligible]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testRealARaySnapshotKeepsStatefulProjectsIneligible]' passed (0.001 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testSimpleNoHTMLProjectIsEligibleAndStable]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testSimpleNoHTMLProjectIsEligibleAndStable]' passed (0.005 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testStatefulRenderersAreIneligibleBeforeKeyGeneration]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testStatefulRenderersAreIneligibleBeforeKeyGeneration]' passed (0.001 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testSystemFontVersioningEnumeratesEveryFamilyFaceContent]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testSystemFontVersioningEnumeratesEveryFamilyFaceContent]' passed (0.001 seconds).
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testTimelineMotionElementsSubtitlesCursorAndImagesChangeKey]' started.
+Test Case '-[RecorderCoreTests.PreparedVideoKeyTests testTimelineMotionElementsSubtitlesCursorAndImagesChangeKey]' passed (0.058 seconds).
+Test Suite 'PreparedVideoKeyTests' passed at 2026-12-30 05:54:34.860.
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.694 (0.695) seconds
+Test Suite 'RecorderCoreTests.xctest' passed at 2026-12-30 05:54:34.860.
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.694 (0.695) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 05:54:34.860.
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.694 (0.696) seconds
+Test Suite 'Selected tests' started at 2026-12-30 05:54:34.930.
+Test Suite 'DogSCAppTests.xctest' started at 2026-12-30 05:54:34.930.
+Test Suite 'ExportMovieStagingTests' started at 2026-12-30 05:54:34.930.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testABAReplacementFailsForCloneAndCopy]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testABAReplacementFailsForCloneAndCopy]' passed (0.005 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testCloneCancellationAfterCloneRemovesTemporary]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testCloneCancellationAfterCloneRemovesTemporary]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testCloneFailureFallsBackToCancellableCopy]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testCloneFailureFallsBackToCancellableCopy]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testCopyCancellationRemovesTemporaryAndKeepsExistingDestination]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testCopyCancellationRemovesTemporaryAndKeepsExistingDestination]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testCopyPublishesZeroByteAndSparseFiles]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testCopyPublishesZeroByteAndSparseFiles]' passed (0.006 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testDiskFullFailureKeepsExistingDestinationAndLeavesNoFragment]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testDiskFullFailureKeepsExistingDestinationAndLeavesNoFragment]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testExistingDestinationIsReplacedAtomicallyOnlyAfterCompleteCopy]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testExistingDestinationIsReplacedAtomicallyOnlyAfterCompleteCopy]' passed (0.004 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testInPlaceRewriteTruncationAndGrowthFailForCloneAndCopy]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testInPlaceRewriteTruncationAndGrowthFailForCloneAndCopy]' passed (0.005 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testSameSizeReplacementFailsForCloneAndCopy]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testSameSizeReplacementFailsForCloneAndCopy]' passed (0.002 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testSameVolumeUsesRealFdClonefileAndProducesIndependentCopy]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testSameVolumeUsesRealFdClonefileAndProducesIndependentCopy]' passed (0.024 seconds).
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testSymlinkSourceTargetAndParentAliasAreRejectedWithoutTouchingSource]' started.
+Test Case '-[DogSCAppTests.ExportMovieStagingTests testSymlinkSourceTargetAndParentAliasAreRejectedWithoutTouchingSource]' passed (0.002 seconds).
+Test Suite 'ExportMovieStagingTests' passed at 2026-12-30 05:54:34.982.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.051 (0.052) seconds
+Test Suite 'PreparedVideoReuseIntegrationTests' started at 2026-12-30 05:54:34.982.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testCleanupSummaryDistinguishesActiveLeasePartialAndStagingOnly]' started.
+2026-12-30 05:54:35.117 xctest[93116:22867689] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testCleanupSummaryDistinguishesActiveLeasePartialAndStagingOnly]' passed (0.152 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testConcurrentReplacementAfterPromoteCachesOwnProductUnderOwnKey]' started.
+2026-12-30 05:54:35.158 xctest[93116:22867689] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testConcurrentReplacementAfterPromoteCachesOwnProductUnderOwnKey]' passed (0.472 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testCorruptAndMissingEntriesMissThenRebuild]' started.
+2026-12-30 05:54:35.631 xctest[93116:22867699] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testCorruptAndMissingEntriesMissThenRebuild]' passed (0.330 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testDependencyMutationAfterEvaluationMissesLookupAndSkipsStaleStore]' started.
+2026-12-30 05:54:35.961 xctest[93116:22867699] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-30 05:54:36.080 xctest[93116:22867794] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testDependencyMutationAfterEvaluationMissesLookupAndSkipsStaleStore]' passed (0.418 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testDependencyMutationDuringDirectExportSkipsStore]' started.
+2026-12-30 05:54:36.380 xctest[93116:22867699] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-12-30 05:54:36.386 xctest[93116:22867699] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testDependencyMutationDuringDirectExportSkipsStore]' passed (0.270 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testDirectAndHitShareDestinationErrorAndDiagnostic]' started.
+2026-12-30 05:54:36.649 xctest[93116:22867804] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testDirectAndHitShareDestinationErrorAndDiagnostic]' passed (0.252 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testDisabledSwitchSkipsFingerprintAndVaultEntirely]' started.
+2026-12-30 05:54:36.904 xctest[93116:22867804] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testDisabledSwitchSkipsFingerprintAndVaultEntirely]' passed (0.088 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testEveryFingerprintInputMutationMisses]' started.
+2026-12-30 05:54:36.991 xctest[93116:22867804] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testEveryFingerprintInputMutationMisses]' passed (0.890 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testFirstExportStoresAndSecondSameParameterExportHitsWithIdenticalBytes]' started.
+2026-12-30 05:54:37.879 xctest[93116:22867794] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testFirstExportStoresAndSecondSameParameterExportHitsWithIdenticalBytes]' passed (0.543 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testHitCancellationAndCopyFailurePreserveExistingDestination]' started.
+2026-12-30 05:54:38.428 xctest[93116:22868328] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testHitCancellationAndCopyFailurePreserveExistingDestination]' passed (0.286 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testHTMLStatefulAndFontIneligibleExportDirectlyWithoutCacheIO]' started.
+2026-12-30 05:54:38.711 xctest[93116:22868329] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testHTMLStatefulAndFontIneligibleExportDirectlyWithoutCacheIO]' passed (0.470 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testIneligibleDoesNotConstructVault]' started.
+2026-12-30 05:54:39.181 xctest[93116:22868329] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testIneligibleDoesNotConstructVault]' passed (0.114 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testStoreFailureDoesNotFailPublishedDirectExport]' started.
+2026-12-30 05:54:39.293 xctest[93116:22867978] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+Test Case '-[DogSCAppTests.PreparedVideoReuseIntegrationTests testStoreFailureDoesNotFailPublishedDirectExport]' passed (0.136 seconds).
+Test Suite 'PreparedVideoReuseIntegrationTests' passed at 2026-12-30 05:54:39.403.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 4.419 (4.421) seconds
+Test Suite 'PreparedVideoVaultTests' started at 2026-12-30 05:54:39.403.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testAgeCleanupWaitsForLeaseAndRemovesOnlyExpiredEntries]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testAgeCleanupWaitsForLeaseAndRemovesOnlyExpiredEntries]' passed (0.011 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCleanupChecksLeaseBeforeHashingLockedCorruptEntry]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCleanupChecksLeaseBeforeHashingLockedCorruptEntry]' passed (0.010 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCleanupReadFailureRetainsValidEntry]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCleanupReadFailureRetainsValidEntry]' passed (0.010 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCleanupSkipsActiveStagingAndRecoversExpiredCrashOrphan]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCleanupSkipsActiveStagingAndRecoversExpiredCrashOrphan]' passed (0.015 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCleanupTimeoutRetainsValidEntryAndLeavesLookupHit]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCleanupTimeoutRetainsValidEntryAndLeavesLookupHit]' passed (0.014 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testConcurrentStoresReserveQuotaBeforeStagingAndNeverExceedIt]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testConcurrentStoresReserveQuotaBeforeStagingAndNeverExceedIt]' passed (0.041 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCorruptMissingAndDisconnectedEntriesNeverHitAndDoNotTouchOtherProject]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCorruptMissingAndDisconnectedEntriesNeverHitAndDoNotTouchOtherProject]' passed (0.028 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCrossOwnerRemoveAndCleanupLeaveOtherProjectAndExternalFilesUntouched]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testCrossOwnerRemoveAndCleanupLeaveOtherProjectAndExternalFilesUntouched]' passed (0.016 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testDisabledCacheMissesAndDirectStagingStillPublishes]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testDisabledCacheMissesAndDirectStagingStillPublishes]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testFailedStoreRollsBackReservationAndRestoresQuota]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testFailedStoreRollsBackReservationAndRestoresQuota]' passed (0.011 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testGenerationCleanupRespectsLeasesProtectionAndOtherProjects]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testGenerationCleanupRespectsLeasesProtectionAndOtherProjects]' passed (0.045 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testHardLinkedMovieIsRejectedAndExternalLinkSurvivesCleanup]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testHardLinkedMovieIsRejectedAndExternalLinkSurvivesCleanup]' passed (0.011 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testInvalidSourceLeavesNoStagingFragment]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testInvalidSourceLeavesNoStagingFragment]' passed (0.001 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testManagedDirectoriesAndFilesUseOwnerOnlyPermissions]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testManagedDirectoriesAndFilesUseOwnerOnlyPermissions]' passed (0.010 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testNamespaceIsARayOnlyAndLeaseRoundTripsWithOwnerAndGenerationIsolation]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testNamespaceIsARayOnlyAndLeaseRoundTripsWithOwnerAndGenerationIsolation]' passed (0.010 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testOwnerContractRequiresStableIDExistingPackageAndCanonicalPath]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testOwnerContractRequiresStableIDExistingPackageAndCanonicalPath]' passed (0.005 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testPurgeRemovesUnlockedEntriesAndKeepsActiveLease]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testPurgeRemovesUnlockedEntriesAndKeepsActiveLease]' passed (0.020 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testQuotaEvictsOnlyUnprotectedOwnerEntriesAndRejectsOverflow]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testQuotaEvictsOnlyUnprotectedOwnerEntriesAndRejectsOverflow]' passed (0.042 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testQuotaStoreRefusesWhenActiveLeasesKeepOwnerOverLimit]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testQuotaStoreRefusesWhenActiveLeasesKeepOwnerOverLimit]' passed (0.026 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testRootAndARayNamespaceSymlinksAreRejectedBeforeConfigurationMutatesTarget]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testRootAndARayNamespaceSymlinksAreRejectedBeforeConfigurationMutatesTarget]' passed (0.002 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testStagingSymlinkSwapCannotRedirectCopyOutsideVault]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testStagingSymlinkSwapCannotRedirectCopyOutsideVault]' passed (0.002 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testStartupRecoverySweepsExpiredOrphansWithoutCleanupCall]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testStartupRecoverySweepsExpiredOrphansWithoutCleanupCall]' passed (0.010 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testStoreCancellationAndIOTimeoutRollBackStaging]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testStoreCancellationAndIOTimeoutRollBackStaging]' passed (0.003 seconds).
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testSymlinksAtEveryVaultBoundaryAreRejectedWithoutTouchingExternalFiles]' started.
+Test Case '-[DogSCAppTests.PreparedVideoVaultTests testSymlinksAtEveryVaultBoundaryAreRejectedWithoutTouchingExternalFiles]' passed (0.035 seconds).
+Test Suite 'PreparedVideoVaultTests' passed at 2026-12-30 05:54:39.783.
+	 Executed 24 tests, with 0 failures (0 unexpected) in 0.378 (0.380) seconds
+Test Suite 'DogSCAppTests.xctest' passed at 2026-12-30 05:54:39.783.
+	 Executed 48 tests, with 0 failures (0 unexpected) in 4.849 (4.853) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 05:54:39.783.
+	 Executed 48 tests, with 0 failures (0 unexpected) in 4.849 (4.854) seconds
